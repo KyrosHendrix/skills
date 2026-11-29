@@ -6,7 +6,7 @@ These skills use plain terms for tools and models. Map each term to your harness
 
 Every skill runs inline by default. Do each role a skill names, such as explorer, investigator, candidate, judge, adversary, reviewer, or worker, yourself, one after another, in this conversation. Finish and write down one role's result before starting the next, so one pass does not shape another.
 
-Spawn subagents only when the user asks for it in this session. Asking looks like "dispatch", "use subagents", "fan out", "in parallel", or invoking `/swarm`. A request covers the task it was made for, not later tasks. Never spawn a subagent because a task is large, slow, or would fill the context. Offer it in one line instead and keep working inline.
+Spawn subagents only when the user asks for it in this session. Asking looks like "dispatch", "use subagents", "fan out", or "in parallel". A request covers the task it was made for, not later tasks. Never spawn a subagent because a task is large, slow, or would fill the context. Offer it in one line instead and keep working inline.
 
 When the user does ask, follow the skill's **Dispatch** note for how to split the work, the Actions table below for the tool, and the model roles for which model runs each part.
 

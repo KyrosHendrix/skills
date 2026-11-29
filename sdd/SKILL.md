@@ -30,7 +30,7 @@ For a one-line fix or throwaway work, say a spec isn't worth it and stop.
 - Put a number on every non-functional requirement: "p99 under 400 ms", not "fast".
 - Rank user stories P1, P2, P3. P1 alone must be a working, testable slice.
 - List as non-goals what a reader might wrongly assume is in scope.
-- Keep it short enough to read in a few minutes, per [technical-writing](../technical-writing/SKILL.md).
+- Keep it short enough to read in a few minutes.
 
 ## Status
 

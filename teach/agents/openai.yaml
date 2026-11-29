@@ -1,4 +1,0 @@
-interface:
-  display_name: "teach"
-policy:
-  allow_implicit_invocation: true
