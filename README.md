@@ -43,7 +43,7 @@ Clone into your harness's skill folder. Use an empty folder, or back up the one 
 
 Want just one skill? Copy its folder, plus `HARNESSES.md` and `principles/`, which most skills link to.
 
-Most skills run only when you type their slash command, like `/architect` or `/sdd`. You don't need to remember them. Start with `/let-him-cook`, or let it load on its own when a coding task begins.
+Most skills run only when you type their slash command, like `/grill-me` or `/sdd`. You don't need to remember them. Start with `/let-him-cook`, or let it load on its own when a coding task begins.
 
 ## The menu
 
@@ -66,7 +66,6 @@ Most skills run only when you type their slash command, like `/architect` or `/s
 
 | Skill | What it does |
 | --- | --- |
-| [architect](architect/SKILL.md) | Sketches two shapes for a change before any code and picks the one with the clearest ownership. |
 | [sharpen](sharpen/SKILL.md) | Makes a task deeper, not bigger, and rewrites the prompt. |
 | [sdd](sdd/SKILL.md) | Writes a spec with testable requirements to `docs/specs/` before any code. |
 | [grill-me](grill-me/SKILL.md) | Interviews you in rounds about a plan or idea until every decision is settled. |
@@ -77,7 +76,6 @@ Most skills run only when you type their slash command, like `/architect` or `/s
 | Skill | What it does |
 | --- | --- |
 | [tdd](tdd/SKILL.md) | Writes the failing test first when the target is cheap and obvious. |
-| [benchmark-checklist](benchmark-checklist/SKILL.md) | Vets a perf number before anyone trusts it. |
 | [create-verification-skill](create-verification-skill/SKILL.md) | Generates a project skill that drives your app like a user. |
 | [maintain-verification-skill](maintain-verification-skill/SKILL.md) | Keeps that skill honest as the app changes. |
 | [create-formal-verification-skill](create-formal-verification-skill/SKILL.md) | Generates formal verification for the code where bugs cost the most. |
@@ -100,7 +98,7 @@ A skill with more than one source appears in each of its rows.
 
 | Source | Skills | What changed |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [architect](architect/SKILL.md), [benchmark-checklist](benchmark-checklist/SKILL.md), [create-formal-verification-skill](create-formal-verification-skill/SKILL.md), [create-verification-skill](create-verification-skill/SKILL.md), [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [maintain-formal-verification-skill](maintain-formal-verification-skill/SKILL.md), [maintain-verification-skill](maintain-verification-skill/SKILL.md), [no-comments](no-comments/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) draws on the ideas in `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` takes ideas from the `poteto-mode` playbooks and drops the delegation. The [principles](principles/) come from pstack too. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [create-formal-verification-skill](create-formal-verification-skill/SKILL.md), [create-verification-skill](create-verification-skill/SKILL.md), [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [maintain-formal-verification-skill](maintain-formal-verification-skill/SKILL.md), [maintain-verification-skill](maintain-verification-skill/SKILL.md), [no-comments](no-comments/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) draws on the ideas in `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` takes ideas from the `poteto-mode` playbooks and drops the delegation. The [principles](principles/) come from pstack too. |
 | [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) as [pr](pr/SKILL.md), [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) as [grill-me](grill-me/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) as [domain-modeling](domain-modeling/SKILL.md), and [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) as [wait-what](wait-what/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, finds facts inline, and uses the project glossary. The other two are as published. |
 | [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) | [sdd](sdd/SKILL.md) | Uses their spec formats (EARS requirements, Given/When/Then scenarios). No text is copied. |
