@@ -21,13 +21,11 @@ Work from the scope and the intent, and follow this brief:
 
 Take at least two distinct angles of attack, one after another, such as bad inputs and edge cases first, then state, concurrency, and failure paths. Write down each angle's findings before starting the next.
 
-**Dispatch** (only when the user asks): run Phase A steps 3 and 4 and Phase B of the [arena](../arena/SKILL.md) skill instead, with three changes. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as a subagent that can write and run code. Give each adversary the scope, the intent, and the brief above in place of the arena task and rationale.
+**Dispatch** (only when the user asks): spawn two adversary subagents in parallel by default (one on the judgment model and one on another model family; when the harness has no other family, run both on the judgment model and say the panel was single-family), or more when the change has several distinct attack surfaces. Give each adversary its own git worktree (or `/tmp/interrogate-<slug>/adversary-<n>/`), per [separate-before-serializing-shared-state](../principles/separate-before-serializing-shared-state.md), copy the scope's uncommitted changes into each worktree, and allow it to write and run code. Give each adversary the scope, the intent, and the brief above.
 
 ## Verify
 
-Verify each finding per arena Phase F by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
-
-Skip arena Phases C, D, and E. Different angles find different failures, so the verdict keeps every verified finding, not one angle's list.
+Verify each finding by rerunning its command, per [prove-it-works](../principles/prove-it-works.md). Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause. Different angles find different failures, so the verdict keeps every verified finding, not one angle's list.
 
 ## Output
 

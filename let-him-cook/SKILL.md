@@ -12,7 +12,7 @@ This skill holds no technique of its own. It picks which of the other skills to 
 ## Start
 
 1. Restate the goal and the smallest change you expect to meet it, per [in-your-own-words](../in-your-own-words/SKILL.md). Don't wait for confirmation.
-2. Match the task to one recipe below. A large or cross-cutting effort, or work the user will review after stepping away, goes to [figure-it-out](../figure-it-out/SKILL.md) instead.
+2. Match the task to one recipe below.
 3. Open a todo list whose first items are the recipe's steps. A step you skip stays in the list as `skip: <reason>`.
 
 If the project has a `GLOSSARY.md`, read it first and use its terms for anything you name or write.
@@ -39,7 +39,7 @@ If the answer leads to a code change, stop and offer it. On a yes, switch to Bug
 3. If the fix crosses a function boundary, run [architect](../architect/SKILL.md) first.
 4. When the bug has a cheap local test target, write the failing test first per [tdd](../tdd/SKILL.md). Otherwise keep the repro script.
 5. Fix the root cause with the smallest change, per [fix-root-causes](../principles/fix-root-causes.md).
-6. Rerun the same repro. For a wide change, run [blast-radius](../blast-radius/SKILL.md).
+6. Rerun the same repro.
 
 **Reply:** what broke, the root cause, the fix, and the repro output before and after.
 
@@ -53,7 +53,6 @@ When implementing a spec file that has a `STATUS` line and a `Verification` tabl
 4. Build in small units and verify each before the next, per [sequence-verifiable-units](../principles/sequence-verifiable-units.md).
 5. Verify against the running app, per [prove-it-works](../principles/prove-it-works.md). Run any project verification skill covering the change, such as `verify-<app>` or a local formal check. When no app verification skill exists and the app has a UI, CLI, or API, offer [create-verification-skill](../create-verification-skill/SKILL.md).
 6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill or use [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Read its output with [statechart](../statechart/SKILL.md) only when the check is a TLA+ model. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
-7. For a wide change, run [blast-radius](../blast-radius/SKILL.md).
 
 **Reply:** what you built, what you chose and why, and the decisions still open.
 
@@ -98,10 +97,7 @@ The structure changes. The behavior does not. A real bug or missing feature foun
 | Changing code covered by a project verification skill | Run that project skill to recheck the change. |
 | A contested design or high-stakes invariant | Run a project verification skill or [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md), and [statechart](../statechart/SKILL.md) only when the check is a TLA+ model. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
 | Reporting a number you measured | [benchmark-checklist](../benchmark-checklist/SKILL.md) |
-| Long, unattended, or multi-phase work | [show-me-your-work](../show-me-your-work/SKILL.md) |
-| Agents keep making the same mistake in this repo | [correct](../correct/SKILL.md) |
 | Code with comments, before review | [no-comments](../no-comments/SKILL.md) |
-| Docs, READMEs, or commit messages | [technical-writing](../technical-writing/SKILL.md) |
 | A PR title or body | [pr](../pr/SKILL.md) |
-| Parallel workers or competing drafts | [swarm](../swarm/SKILL.md) or [arena](../arena/SKILL.md), only when the user asks |
+| Parallel workers | [swarm](../swarm/SKILL.md), only when the user asks |
 | Any reply to the user | [unslop](../unslop/SKILL.md) |
