@@ -50,9 +50,9 @@ When implementing a spec file that has a `STATUS` line and a `Verification` tabl
 1. Trace the code the feature touches.
 2. Name the data shape first, per [model-the-domain](../principles/model-the-domain.md).
 3. If the code crosses a function boundary, run [architect](../architect/SKILL.md).
-4. Build in small units and verify each before the next, per [sequence-verifiable-units](../principles/sequence-verifiable-units.md).
+4. Build in small units and verify each before the next.
 5. Verify against the running app, per [prove-it-works](../principles/prove-it-works.md). Run any project verification skill covering the change, such as `verify-<app>` or a local formal check. When no app verification skill exists and the app has a UI, CLI, or API, offer [create-verification-skill](../create-verification-skill/SKILL.md).
-6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill or use [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Read its output with [statechart](../statechart/SKILL.md) only when the check is a TLA+ model. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
+6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill or use [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
 
 **Reply:** what you built, what you chose and why, and the decisions still open.
 
@@ -61,9 +61,9 @@ When implementing a spec file that has a `STATUS` line and a `Verification` tabl
 The structure changes. The behavior does not. A real bug or missing feature found on the way gets split out.
 
 1. Trace the affected code to learn the current contract, then pin it with a characterization test or snapshot before moving anything.
-2. Delete dead code and one-caller wrappers first, per [subtract-before-you-add](../principles/subtract-before-you-add.md).
-3. Name the target shape, per [redesign-from-first-principles](../principles/redesign-from-first-principles.md). If it crosses a function boundary, run [architect](../architect/SKILL.md).
-4. Move in small steps that keep the pin green. For an API change, migrate every caller and delete the old API in the same pass, per [migrate-callers-then-delete-legacy-apis](../principles/migrate-callers-then-delete-legacy-apis.md).
+2. Delete dead code and one-caller wrappers first.
+3. Name the target shape. If it crosses a function boundary, run [architect](../architect/SKILL.md).
+4. Move in small steps that keep the pin green. For an API change, migrate every caller and delete the old API in the same pass.
 5. Prove behavior is unchanged. If the result doesn't lower reader load, per [minimize-reader-load](../principles/minimize-reader-load.md), revert it.
 
 **Reply:** what structure changed, the pin it held against, the proof, and the reader-load difference.
@@ -89,15 +89,13 @@ The structure changes. The behavior does not. A real bug or missing feature foun
 | When | Run |
 | --- | --- |
 | A fork you could settle by running something | Run it instead of asking. |
-| Tempted to add a layer or abstraction | [laziness-protocol](../principles/laziness-protocol.md) |
 | A term is settled, clashes with `GLOSSARY.md`, or a hard-to-reverse trade-off is settled | [domain-modeling](../domain-modeling/SKILL.md) |
 | Designing types | [type-system-discipline](../principles/type-system-discipline.md) |
 | Editing `.ts`, `.tsx`, `.py`, or `.pyi` files | [typescript-best-practices](../typescript-best-practices/SKILL.md) for `.ts` and `.tsx`, [python-best-practices](../python-best-practices/SKILL.md) for `.py` and `.pyi` |
 | State-changing operations that can retry or stop mid-run | [make-operations-idempotent](../principles/make-operations-idempotent.md) |
 | Changing code covered by a project verification skill | Run that project skill to recheck the change. |
-| A contested design or high-stakes invariant | Run a project verification skill or [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md), and [statechart](../statechart/SKILL.md) only when the check is a TLA+ model. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
+| A contested design or high-stakes invariant | Run a project verification skill or [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
 | Reporting a number you measured | [benchmark-checklist](../benchmark-checklist/SKILL.md) |
 | Code with comments, before review | [no-comments](../no-comments/SKILL.md) |
 | A PR title or body | [pr](../pr/SKILL.md) |
-| Parallel workers | [swarm](../swarm/SKILL.md), only when the user asks |
 | Any reply to the user | [unslop](../unslop/SKILL.md) |

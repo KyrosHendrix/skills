@@ -23,7 +23,7 @@ flowchart LR
 
 I don't have unlimited tokens.
 
-A skill that hands work to subagents pays for the same context again each time one of them loads it, so the cost multiplies fast on a single plan. Every skill here, whatever its source, has one agent do the work itself. You get subagents only when you ask for them. `swarm` exists for exactly that.
+A skill that hands work to subagents pays for the same context again each time one of them loads it, so the cost multiplies fast on a single plan. Every skill here, whatever its source, has one agent do the work itself. You get subagents only when you ask for them.
 
 ## The house rules
 
@@ -43,7 +43,7 @@ Clone into your harness's skill folder. Use an empty folder, or back up the one 
 
 Want just one skill? Copy its folder, plus `HARNESSES.md` and `principles/`, which most skills link to.
 
-Most skills run only when you type their slash command, like `/architect` or `/swarm`. You don't need to remember them. Start with `/let-him-cook`, or let it load on its own when a coding task begins.
+Most skills run only when you type their slash command, like `/architect` or `/sdd`. You don't need to remember them. Start with `/let-him-cook`, or let it load on its own when a coding task begins.
 
 ## The menu
 
@@ -82,7 +82,6 @@ Most skills run only when you type their slash command, like `/architect` or `/s
 | [maintain-verification-skill](maintain-verification-skill/SKILL.md) | Keeps that skill honest as the app changes. |
 | [create-formal-verification-skill](create-formal-verification-skill/SKILL.md) | Generates formal verification for the code where bugs cost the most. |
 | [maintain-formal-verification-skill](maintain-formal-verification-skill/SKILL.md) | Brings the formal specs back in line after code changes. |
-| [statechart](statechart/SKILL.md) | Checks a TLA+ model and draws it as a Mermaid statechart. |
 | [interrogate](interrogate/SKILL.md) | Attacks a change, keeping only the findings a run proves. |
 
 ### Ship it clean
@@ -95,19 +94,13 @@ Most skills run only when you type their slash command, like `/architect` or `/s
 | [typescript-best-practices](typescript-best-practices/SKILL.md) | Keeps `.ts` and `.tsx` code typed properly. |
 | [python-best-practices](python-best-practices/SKILL.md) | Same rules for `.py` and `.pyi` code. |
 
-### Only when you ask
-
-| Skill | What it does |
-| --- | --- |
-| [swarm](swarm/SKILL.md) | Fans out parallel workers and returns one report. The one skill that always spawns subagents, so it never runs on its own. |
-
 ## Where it came from
 
 A skill with more than one source appears in each of its rows.
 
 | Source | Skills | What changed |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [architect](architect/SKILL.md), [benchmark-checklist](benchmark-checklist/SKILL.md), [create-formal-verification-skill](create-formal-verification-skill/SKILL.md), [create-verification-skill](create-verification-skill/SKILL.md), [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [maintain-formal-verification-skill](maintain-formal-verification-skill/SKILL.md), [maintain-verification-skill](maintain-verification-skill/SKILL.md), [no-comments](no-comments/SKILL.md), [sharpen](sharpen/SKILL.md), [statechart](statechart/SKILL.md), [swarm](swarm/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) draws on the ideas in `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` takes ideas from the `poteto-mode` playbooks and drops the delegation. The [principles](principles/) come from pstack too. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [architect](architect/SKILL.md), [benchmark-checklist](benchmark-checklist/SKILL.md), [create-formal-verification-skill](create-formal-verification-skill/SKILL.md), [create-verification-skill](create-verification-skill/SKILL.md), [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [maintain-formal-verification-skill](maintain-formal-verification-skill/SKILL.md), [maintain-verification-skill](maintain-verification-skill/SKILL.md), [no-comments](no-comments/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) draws on the ideas in `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` takes ideas from the `poteto-mode` playbooks and drops the delegation. The [principles](principles/) come from pstack too. |
 | [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) as [pr](pr/SKILL.md), [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) as [grill-me](grill-me/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) as [domain-modeling](domain-modeling/SKILL.md), and [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) as [wait-what](wait-what/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, finds facts inline, and uses the project glossary. The other two are as published. |
 | [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) | [sdd](sdd/SKILL.md) | Uses their spec formats (EARS requirements, Given/When/Then scenarios). No text is copied. |
