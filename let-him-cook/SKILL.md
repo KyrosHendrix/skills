@@ -36,7 +36,7 @@ If the answer leads to a code change, stop and offer it. On a yes, switch to Bug
 
 1. Reproduce it yourself with a focused case where it was reported.
 2. Find the cause. Trace the affected code and run [why](../why/SKILL.md) for regression history. Rule hypotheses out with runs, not by reading. When two fixes on one premise fail, apply [attack-the-premise](../principles/attack-the-premise.md).
-3. If the fix crosses a function boundary, run [architect](../architect/SKILL.md) first.
+3. If the fix crosses a function boundary, sketch the types, signatures, and module boundaries before editing.
 4. When the bug has a cheap local test target, write the failing test first per [tdd](../tdd/SKILL.md). Otherwise keep the repro script.
 5. Fix the root cause with the smallest change, per [fix-root-causes](../principles/fix-root-causes.md).
 6. Rerun the same repro.
@@ -49,7 +49,7 @@ When implementing a spec file that has a `STATUS` line and a `Verification` tabl
 
 1. Trace the code the feature touches.
 2. Name the data shape first, per [model-the-domain](../principles/model-the-domain.md).
-3. If the code crosses a function boundary, run [architect](../architect/SKILL.md).
+3. If the code crosses a function boundary, sketch the types, signatures, and module boundaries first.
 4. Build in small units and verify each before the next.
 5. Verify against the running app, per [prove-it-works](../principles/prove-it-works.md). Run any project verification skill covering the change, such as `verify-<app>` or a local formal check. When no app verification skill exists and the app has a UI, CLI, or API, offer [create-verification-skill](../create-verification-skill/SKILL.md).
 6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill or use [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
@@ -62,7 +62,7 @@ The structure changes. The behavior does not. A real bug or missing feature foun
 
 1. Trace the affected code to learn the current contract, then pin it with a characterization test or snapshot before moving anything.
 2. Delete dead code and one-caller wrappers first.
-3. Name the target shape. If it crosses a function boundary, run [architect](../architect/SKILL.md).
+3. Name the target shape. If it crosses a function boundary, sketch the types, signatures, and module boundaries first.
 4. Move in small steps that keep the pin green. For an API change, migrate every caller and delete the old API in the same pass.
 5. Prove behavior is unchanged. If the result doesn't lower reader load, per [minimize-reader-load](../principles/minimize-reader-load.md), revert it.
 
@@ -70,7 +70,7 @@ The structure changes. The behavior does not. A real bug or missing feature foun
 
 ### Perf issue
 
-1. Measure a baseline. Vet it and every later number with [benchmark-checklist](../benchmark-checklist/SKILL.md).
+1. Measure a baseline and confirm the workload runs, errors are zero, and results repeat.
 2. Trace the code to ground hypotheses.
 3. Try fixes in this order, cheapest first, and stop at the first that meets the target:
    1. Don't do it.
@@ -80,7 +80,7 @@ The structure changes. The behavior does not. A real bug or missing feature foun
    5. Do it when they're not looking.
    6. Do it concurrently.
    7. Do it cheaper.
-4. If a fix crosses a function boundary, run [architect](../architect/SKILL.md). Measure each attempt before trying the next.
+4. Measure each attempt before trying the next. If a fix crosses a function boundary, sketch the new shape first.
 
 **Reply:** the baseline number, the new number, the difference, and where the measurement lives.
 
@@ -95,7 +95,6 @@ The structure changes. The behavior does not. A real bug or missing feature foun
 | State-changing operations that can retry or stop mid-run | [make-operations-idempotent](../principles/make-operations-idempotent.md) |
 | Changing code covered by a project verification skill | Run that project skill to recheck the change. |
 | A contested design or high-stakes invariant | Run a project verification skill or [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
-| Reporting a number you measured | [benchmark-checklist](../benchmark-checklist/SKILL.md) |
 | Code with comments, before review | [no-comments](../no-comments/SKILL.md) |
 | A PR title or body | [pr](../pr/SKILL.md) |
 | Any reply to the user | [unslop](../unslop/SKILL.md) |

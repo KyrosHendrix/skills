@@ -35,7 +35,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | `poteto-mode` | Dropped | [Lauren](https://github.com/poteto)'s personal working style, built on delegating to subagents. `~/.claude/CLAUDE.md` covers the style. `let-him-cook` replaces its playbooks and triggers. |
 | `setup-pstack` | Dropped | Writes Cursor's per-role model rule. `HARNESSES.md` replaces it. |
 | `reframe` | Dropped | Not wanted. An upstream edit to it shows up as a modify/delete conflict. `git rm` it again. |
-| `arena`, `blast-radius`, `correct`, `figure-it-out`, `recall`, `reflect`, `show-me-your-work`, `statechart`, `swarm`, `teach`, `technical-writing` | Dropped | Not wanted. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
+| `architect`, `arena`, `benchmark-checklist`, `blast-radius`, `correct`, `figure-it-out`, `recall`, `reflect`, `show-me-your-work`, `statechart`, `swarm`, `teach`, `technical-writing` | Dropped | Not wanted. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
 | `pstack/agents/comment-sicko.md` | `no-comments/references/comment-sicko.md` | Read by `no-comments` instead of loaded as a Cursor agent. |
 | `pstack/agents/poteto-agent.md` | Not ported | Cursor agent for `poteto-mode`. |
 | (none) | `<skill>/agents/openai.yaml` | Codex skill metadata, added locally. |
@@ -46,7 +46,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in and fact-finding run inline. |
 | (none) | `domain-modeling/` | Local skill, not tracked from pstack. Matt Pocock's `domain-modeling`, as published. It writes `GLOSSARY.md` and ADRs, and the skills in Local tweaks read the glossary. |
 | (none) | `wait-what/` | Local skill, not tracked from pstack. Matt Pocock's `wait-what`, as published. Replaces `bro`. |
-| `disable-model-invocation: true` on every skill | Removed from `benchmark-checklist`, `how`, `interrogate`, `tdd`, `typescript-best-practices`, `unslop`, and `why` | These load on their own when a task matches. Keep the flag off when merging upstream edits to them. |
+| `disable-model-invocation: true` on every skill | Removed from `how`, `interrogate`, `tdd`, `typescript-best-practices`, `unslop`, and `why` | These load on their own when a task matches. Keep the flag off when merging upstream edits to them. |
 
 Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://github.com/mattpocock)'s `pr` and [Theo](https://github.com/t3dotgg)'s `file-pr`), `let-him-cook`, `sdd`, `grill-me`, `domain-modeling`, and `wait-what`. The pstack sections here don't cover them. [Matt Pocock's skills](#matt-pococks-skills) tracks `pr`, `grill-me`, `domain-modeling`, and `wait-what`.
 
@@ -54,11 +54,10 @@ Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://g
 
 One line per skill changed beyond the rules above, newest first.
 
-- `architect`: names types and modules with `GLOSSARY.md` terms when the file exists, adds new names through `domain-modeling`, and drops the link to `arena`.
 - `create-formal-verification-skill`: drops the `/statechart` reference.
 - `how`: reads `GLOSSARY.md` first when it exists and uses its terms.
 - `interrogate`: uses `GLOSSARY.md` terms in the intent and findings when the file exists, and inlines worktree dispatch and verification without `arena`.
-- `no-comments`: drops the link to `redesign-from-first-principles`.
+- `no-comments`: drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
 - `sharpen`: uses `GLOSSARY.md` terms in the rewritten prompt when the file exists.
 - `tdd`: names the regression test with `GLOSSARY.md` terms when the file exists.
 - `why`: uses `GLOSSARY.md` terms when the file exists.
