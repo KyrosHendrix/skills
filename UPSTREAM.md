@@ -46,7 +46,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in and fact-finding run inline. |
 | (none) | `domain-modeling/` | Local skill, not tracked from pstack. Matt Pocock's `domain-modeling`, as published. It writes `GLOSSARY.md` and ADRs, and the skills in Local tweaks read the glossary. |
 | (none) | `wait-what/` | Local skill, not tracked from pstack. Matt Pocock's `wait-what`, as published. Replaces `bro`. |
-| `disable-model-invocation: true` on every skill | Removed from `how`, `interrogate`, `tdd`, `typescript-best-practices`, `unslop`, and `why` | These load on their own when a task matches. Keep the flag off when merging upstream edits to them. |
+| `disable-model-invocation` and other extra frontmatter | Removed. `SKILL.md` frontmatter holds only `name` and `description`, and `openai.yaml` sets `allow_implicit_invocation: true` | Some harnesses fail to run a flagged skill. Remove the extra keys again when merging upstream edits. |
 
 Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://github.com/mattpocock)'s `pr` and [Theo](https://github.com/t3dotgg)'s `file-pr`), `let-him-cook`, `sdd`, `grill-me`, `domain-modeling`, and `wait-what`. The pstack sections here don't cover them. [Matt Pocock's skills](#matt-pococks-skills) tracks `pr`, `grill-me`, `domain-modeling`, and `wait-what`.
 
@@ -107,7 +107,7 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 | `pr` | `skills/engineering/pr/` | Adds a Title section with the title rules from [Theo](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr), and the description says "title or body". |
 | `grill-me` | `skills/productivity/grill-me/` and `skills/productivity/grilling/` | `grill-me` is his one-line stub, so `grilling`'s body sits in our `SKILL.md`. Facts get looked up inline, with the sub-agent behind a **Dispatch** note. Adds the `GLOSSARY.md` line. |
 | `domain-modeling` | `skills/engineering/domain-modeling/` | None. Files are LF. |
-| `wait-what` | `skills/productivity/wait-what/` | None. Files are LF. |
+| `wait-what` | `skills/productivity/wait-what/` | None beyond the frontmatter rule. Files are LF. |
 
 To check for an update:
 
