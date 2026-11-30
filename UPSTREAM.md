@@ -43,12 +43,13 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | `LICENSE` ([Lauren Tan](https://github.com/poteto)) | `LICENSE` ([Kyros Abas](https://github.com/KyrosHendrix)), with [Lauren](https://github.com/poteto)'s notice in `THIRD_PARTY_NOTICES.md` | The root license covers this repo's own work. If a merge changes `LICENSE`, keep `dev`'s version and copy any change to Lauren's notice into `THIRD_PARTY_NOTICES.md`. |
 | (none) | `let-him-cook/` | Local skill, not tracked from pstack. Routes a task to the skills it needs, inline. Written from the ideas in `poteto-mode`'s playbooks and Non-negotiables, with every delegation step removed. |
 | (none) | `sdd/` | Local skill, not tracked from pstack. Writes one spec file with testable requirements to `docs/specs/`, then stops. |
+| (none) | `python-best-practices/`, `rust-best-practices/` | Local skills, not tracked from pstack. They follow the rules of `typescript-best-practices`, with their own examples. |
 | (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in, `(a)`/`(b)` multiple-choice format, and fact-finding run inline. |
 | (none) | `domain-modeling/` | Local skill, not tracked from pstack. Matt Pocock's `domain-modeling`, as published. It writes `GLOSSARY.md` and ADRs, and the skills in Local tweaks read the glossary. |
 | (none) | `wait-what/` | Local skill, not tracked from pstack. Matt Pocock's `wait-what`, as published. Replaces `bro`. |
 | `disable-model-invocation` and other extra frontmatter | Removed. `SKILL.md` frontmatter holds only `name` and `description`, and `openai.yaml` sets `allow_implicit_invocation: true` | Some harnesses fail to run a flagged skill. Remove the extra keys again when merging upstream edits. |
 
-Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://github.com/mattpocock)'s `pr` and [Theo](https://github.com/t3dotgg)'s `file-pr`), `let-him-cook`, `sdd`, `grill-me`, `domain-modeling`, and `wait-what`. The pstack sections here don't cover them. [Matt Pocock's skills](#matt-pococks-skills) tracks `pr`, `grill-me`, `domain-modeling`, and `wait-what`.
+Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://github.com/mattpocock)'s `pr` and [Theo](https://github.com/t3dotgg)'s `file-pr`), `let-him-cook`, `sdd`, `grill-me`, `domain-modeling`, `wait-what`, `python-best-practices`, and `rust-best-practices`. The pstack sections here don't cover them. [Matt Pocock's skills](#matt-pococks-skills) tracks `pr`, `grill-me`, `domain-modeling`, and `wait-what`.
 
 ## Local tweaks
 

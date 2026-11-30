@@ -91,6 +91,7 @@ Call a skill by its slash command, like `/grill-me` or `/sdd`, or let the agent 
 | [unslop](unslop/SKILL.md) | Cuts AI tells from any writing. |
 | [typescript-best-practices](typescript-best-practices/SKILL.md) | Keeps `.ts` and `.tsx` code typed properly. |
 | [python-best-practices](python-best-practices/SKILL.md) | Same rules for `.py` and `.pyi` code. |
+| [rust-best-practices](rust-best-practices/SKILL.md) | Same rules for `.rs` code. |
 
 ## Where it came from
 
@@ -103,7 +104,7 @@ A skill with more than one source appears in each of its rows.
 | [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
 | [Dex Horthy](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)'s `show-me` (Humanlayer) | [pr](pr/SKILL.md) | Credited as a source of `pr`. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) | [sdd](sdd/SKILL.md) | Uses their spec formats (EARS requirements, Given/When/Then scenarios). No text is copied. |
-| This repo | [let-him-cook](let-him-cook/SKILL.md), [python-best-practices](python-best-practices/SKILL.md), [sdd](sdd/SKILL.md) | `python-best-practices` follows the rules of `typescript-best-practices`, written for Python 3.13 with its own examples. |
+| This repo | [let-him-cook](let-him-cook/SKILL.md), [python-best-practices](python-best-practices/SKILL.md), [rust-best-practices](rust-best-practices/SKILL.md), [sdd](sdd/SKILL.md) | `python-best-practices` and `rust-best-practices` follow the rules of `typescript-best-practices`, written for Python 3.13 and Rust 2024 edition with their own examples. |
 
 [UPSTREAM.md](UPSTREAM.md) records the changes to pstack and Matt Pocock's skills, which pstack skills were dropped, and how updates get merged. The `upstream` branch holds pstack's skills as published.
 
