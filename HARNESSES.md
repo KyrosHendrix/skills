@@ -20,7 +20,7 @@ When the user does ask, follow the skill's **Dispatch** note for how to split th
 | Spawn in parallel | Several `Agent` calls in one message. They run in the background and notify you. | Same as spawn | Several `Task` calls in one message with `run_in_background: true` |
 | Ask the user | `AskUserQuestion`. In `-p` mode, ask in plain text. | Ask in plain text | `AskQuestion` |
 | Keep a todo list | `TodoWrite` when offered. Otherwise keep the list in your reply. | `update_plan` | The built-in todo list |
-| Load another skill | Read `../<name>/SKILL.md` from the calling skill's folder and follow it. The `Skill` tool refuses user-only skills. | Same | Same |
+| Load another skill | Read `../<name>/SKILL.md` from the calling skill's folder and follow it. | Same | Same |
 
 ## Model roles
 

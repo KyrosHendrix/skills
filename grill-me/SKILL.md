@@ -1,7 +1,6 @@
 ---
 name: grill-me
 description: "Interview the user relentlessly to sharpen a plan, decision, or idea until you reach a shared understanding. Use for /grill-me."
-disable-model-invocation: true
 ---
 
 # Grill me

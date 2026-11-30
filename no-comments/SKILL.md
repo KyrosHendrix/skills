@@ -1,7 +1,6 @@
 ---
 name: no-comments
 description: "Run a Comment Sicko pass, fix accepted findings, and offer encodings for claimed constraints."
-disable-model-invocation: true
 ---
 
 # No comments

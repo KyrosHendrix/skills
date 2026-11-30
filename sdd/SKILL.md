@@ -1,7 +1,6 @@
 ---
 name: sdd
 description: "Spec-driven development: write one spec file with testable requirements to docs/specs/ before any code, then stop. Use for /sdd or 'write a spec for X'."
-disable-model-invocation: true
 ---
 
 # SDD
