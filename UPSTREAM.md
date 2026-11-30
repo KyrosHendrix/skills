@@ -43,7 +43,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | `LICENSE` ([Lauren Tan](https://github.com/poteto)) | `LICENSE` ([Kyros Abas](https://github.com/KyrosHendrix)), with [Lauren](https://github.com/poteto)'s notice in `THIRD_PARTY_NOTICES.md` | The root license covers this repo's own work. If a merge changes `LICENSE`, keep `dev`'s version and copy any change to Lauren's notice into `THIRD_PARTY_NOTICES.md`. |
 | (none) | `let-him-cook/` | Local skill, not tracked from pstack. Routes a task to the skills it needs, inline. Written from the ideas in `poteto-mode`'s playbooks and Non-negotiables, with every delegation step removed. |
 | (none) | `sdd/` | Local skill, not tracked from pstack. Writes one spec file with testable requirements to `docs/specs/`, then stops. |
-| (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in and fact-finding run inline. |
+| (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in, `(a)`/`(b)` multiple-choice format, and fact-finding run inline. |
 | (none) | `domain-modeling/` | Local skill, not tracked from pstack. Matt Pocock's `domain-modeling`, as published. It writes `GLOSSARY.md` and ADRs, and the skills in Local tweaks read the glossary. |
 | (none) | `wait-what/` | Local skill, not tracked from pstack. Matt Pocock's `wait-what`, as published. Replaces `bro`. |
 | `disable-model-invocation` and other extra frontmatter | Removed. `SKILL.md` frontmatter holds only `name` and `description`, and `openai.yaml` sets `allow_implicit_invocation: true` | Some harnesses fail to run a flagged skill. Remove the extra keys again when merging upstream edits. |
@@ -105,7 +105,7 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 | Ours | His source | What we changed |
 | --- | --- | --- |
 | `pr` | `skills/engineering/pr/` | Adds a Title section with the title rules from [Theo](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr), and the description says "title or body". |
-| `grill-me` | `skills/productivity/grill-me/` and `skills/productivity/grilling/` | `grill-me` is his one-line stub, so `grilling`'s body sits in our `SKILL.md`. Facts get looked up inline, with the sub-agent behind a **Dispatch** note. Adds the `GLOSSARY.md` line. |
+| `grill-me` | `skills/productivity/grill-me/` and `skills/productivity/grilling/` | `grill-me` is his one-line stub, so `grilling`'s body sits in our `SKILL.md`. Formats each question with `(a)`/`(b)` multiple-choice options and an explicit recommendation. Facts get looked up inline, with the sub-agent behind a **Dispatch** note. Adds the `GLOSSARY.md` line. |
 | `domain-modeling` | `skills/engineering/domain-modeling/` | None. Files are LF. |
 | `wait-what` | `skills/productivity/wait-what/` | None beyond the frontmatter rule. Files are LF. |
 

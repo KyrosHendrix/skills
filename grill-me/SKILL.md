@@ -12,18 +12,25 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 Format a round like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<question title>**: <question body>
 
-➡️ <your recommended answer>
+- (a) <option A>
+- (b) <option B>
+- (c) <option C>
+
+➡️ **Recommended: (a)** — <brief reason>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2** - **<question title>**: <question body>
 
-➡️ <your recommended answer>
+- (a) <option A>
+- (b) <option B>
+
+➡️ **Recommended: (a)** — <brief reason>
 ```
 
-Word each question so "yes" accepts your recommended answer.
+Give multiple-choice options `(a)`, `(b)`, ... for every question, pick one as recommended, and let `"yes"` accept your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
