@@ -35,7 +35,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | `poteto-mode` | Dropped | [Lauren](https://github.com/poteto)'s personal working style, built on delegating to subagents. `~/.claude/CLAUDE.md` covers the style. `let-him-cook` replaces its playbooks and triggers. |
 | `setup-pstack` | Dropped | Writes Cursor's per-role model rule. `HARNESSES.md` replaces it. |
 | `reframe` | Dropped | Not wanted. An upstream edit to it shows up as a modify/delete conflict. `git rm` it again. |
-| `architect`, `arena`, `benchmark-checklist`, `blast-radius`, `correct`, `figure-it-out`, `recall`, `reflect`, `show-me-your-work`, `statechart`, `swarm`, `teach`, `technical-writing` | Dropped | Not wanted. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
+| `architect`, `arena`, `benchmark-checklist`, `blast-radius`, `correct`, `create-formal-verification-skill`, `create-verification-skill`, `figure-it-out`, `maintain-formal-verification-skill`, `maintain-verification-skill`, `recall`, `reflect`, `show-me-your-work`, `statechart`, `swarm`, `teach`, `technical-writing` | Dropped | Not wanted. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
 | `pstack/agents/comment-sicko.md` | `no-comments/references/comment-sicko.md` | Read by `no-comments` instead of loaded as a Cursor agent. |
 | `pstack/agents/poteto-agent.md` | Not ported | Cursor agent for `poteto-mode`. |
 | (none) | `<skill>/agents/openai.yaml` | Codex skill metadata, added locally. |
@@ -55,7 +55,6 @@ Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://g
 
 One line per skill changed beyond the rules above, newest first.
 
-- `create-formal-verification-skill`: drops the `/statechart` reference.
 - `how`: reads `GLOSSARY.md` first when it exists and uses its terms.
 - `interrogate`: uses `GLOSSARY.md` terms in the intent and findings when the file exists, and inlines worktree dispatch and verification without `arena`.
 - `no-comments`: drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
