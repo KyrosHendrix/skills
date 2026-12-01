@@ -6,7 +6,7 @@ This repo includes work from the projects below, each under the MIT License. Eac
 
 Source: https://github.com/cursor/plugins/tree/main/pstack
 
-Covers: `create-formal-verification-skill`, `create-verification-skill`, `how`, `in-your-own-words`, `interrogate`, `maintain-formal-verification-skill`, `maintain-verification-skill`, `no-comments`, `principles`, `sharpen`, `tdd`, `typescript-best-practices`, `unslop`, `why`. `let-him-cook` draws on ideas from pstack's `poteto-mode`.
+Covers: `how`, `in-your-own-words`, `interrogate`, `no-comments`, `principles`, `sharpen`, `tdd`, `typescript-best-practices`, `unslop`, `why`. `let-him-cook` draws on ideas from pstack's `poteto-mode`.
 
 ```
 MIT License

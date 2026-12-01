@@ -51,8 +51,8 @@ When implementing a spec file that has a `STATUS` line and a `Verification` tabl
 2. Name the data shape first, per [model-the-domain](../principles/model-the-domain.md).
 3. If the code crosses a function boundary, sketch the types, signatures, and module boundaries first.
 4. Build in small units and verify each before the next.
-5. Verify against the running app, per [prove-it-works](../principles/prove-it-works.md). Run any project verification skill covering the change, such as `verify-<app>` or a local formal check. When no app verification skill exists and the app has a UI, CLI, or API, offer [create-verification-skill](../create-verification-skill/SKILL.md).
-6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill or use [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
+5. Verify against the running app, per [prove-it-works](../principles/prove-it-works.md). Run any project verification skill covering the change, such as `verify-<app>` or a local formal check.
+6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill when it has one. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
 
 **Reply:** what you built, what you chose and why, and the decisions still open.
 
@@ -91,10 +91,10 @@ The structure changes. The behavior does not. A real bug or missing feature foun
 | A fork you could settle by running something | Run it instead of asking. |
 | A term is settled, clashes with `GLOSSARY.md`, or a hard-to-reverse trade-off is settled | [domain-modeling](../domain-modeling/SKILL.md) |
 | Designing types | [type-system-discipline](../principles/type-system-discipline.md) |
-| Editing `.ts`, `.tsx`, `.py`, or `.pyi` files | [typescript-best-practices](../typescript-best-practices/SKILL.md) for `.ts` and `.tsx`, [python-best-practices](../python-best-practices/SKILL.md) for `.py` and `.pyi` |
+| Editing `.ts`, `.tsx`, `.py`, `.pyi`, or `.rs` files | [typescript-best-practices](../typescript-best-practices/SKILL.md) for `.ts` and `.tsx`, [python-best-practices](../python-best-practices/SKILL.md) for `.py` and `.pyi`, [rust-best-practices](../rust-best-practices/SKILL.md) for `.rs` |
 | State-changing operations that can retry or stop mid-run | [make-operations-idempotent](../principles/make-operations-idempotent.md) |
 | Changing code covered by a project verification skill | Run that project skill to recheck the change. |
-| A contested design or high-stakes invariant | Run a project verification skill or [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
+| A contested design or high-stakes invariant | Run a project verification skill. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
 | Code with comments, before review | [no-comments](../no-comments/SKILL.md) |
 | A PR title or body | [pr](../pr/SKILL.md) |
 | Any reply to the user | [unslop](../unslop/SKILL.md) |
