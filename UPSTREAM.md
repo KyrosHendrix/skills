@@ -100,7 +100,7 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 | Field | Value |
 | --- | --- |
 | Upstream repo | `https://github.com/mattpocock/skills` |
-| Base commit | `6f7f783` (2026-11-25) |
+| Base commit | `fe3b143` (2026-11-30) |
 
 | Ours | His source | What we changed |
 | --- | --- | --- |
@@ -113,8 +113,8 @@ To check for an update:
 
 ```bash
 W=/tmp/matt-sync && rm -rf $W && git clone -q https://github.com/mattpocock/skills $W
-git -C $W log --oneline 6f7f783..HEAD -- skills/engineering/pr skills/productivity/grill-me skills/productivity/grilling skills/engineering/domain-modeling skills/productivity/wait-what
-git -C $W diff 6f7f783..HEAD -- <his source path>
+git -C $W log --oneline fe3b143..HEAD -- skills/engineering/pr skills/productivity/grill-me skills/productivity/grilling skills/engineering/domain-modeling skills/productivity/wait-what
+git -C $W diff fe3b143..HEAD -- <his source path>
 ```
 
 Port each change into our skill and keep what the table says we changed. Apply the three rules above to new text. Then set "Base commit" to his latest commit. A new skill of his that we take gets a row here.
