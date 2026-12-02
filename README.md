@@ -51,7 +51,7 @@ Call a skill by its slash command, like `/grill-me` or `/sdd`, or let the agent 
 
 | Skill | What it does |
 | --- | --- |
-| [let-him-cook](let-him-cook/SKILL.md) | Matches the task to a recipe and runs the skills below in order. |
+| [let-him-cook](let-him-cook/SKILL.md) | Recommends the skill or flow that fits the task, then runs the skills below in order. |
 
 ### Understand it
 
