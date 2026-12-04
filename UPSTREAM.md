@@ -7,7 +7,7 @@ Most skills here are a port of [pstack](https://github.com/cursor/plugins/tree/m
 | Field | Value |
 | --- | --- |
 | Upstream repo | `https://github.com/cursor/plugins`, path `pstack/` |
-| Last synced commit | `b7b93c3` (2026-11-26) |
+| Last synced commit | `eae858f` (2026-12-04) |
 | Git branch holding upstream as published | `upstream` |
 | Git branch holding this folder | `dev` (work lands here; `main` changes only through a PR from `dev`) |
 
