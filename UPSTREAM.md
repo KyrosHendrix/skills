@@ -26,7 +26,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | Upstream | Here | Why |
 | --- | --- | --- |
 | 24 `principle-*/SKILL.md` skills | A `principles/` reference folder, one `<name>.md` per principle, with no index and no skill entry | Skills link the file they need at the step that needs it, so nothing loads on its own. Upstream edits to `principle-<name>/SKILL.md` go into `principles/<name>.md` by hand. |
-| `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-migrate-callers-then-delete-legacy-apis`, `principle-never-block-on-the-human`, `principle-outcome-oriented-execution`, `principle-redesign-from-first-principles`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add` | Dropped | Each repeats another skill or the default behavior, or no step links to it. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
+| `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-migrate-callers-then-delete-legacy-apis`, `principle-never-block-on-the-human`, `principle-outcome-oriented-execution`, `principle-redesign-from-first-principles`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add` | Dropped | Each repeats another skill or the default behavior, or no step links to it. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
 | `automate-me` | Dropped | Not wanted. |
 | `bro` | Dropped | Replaced by Matt Pocock's `wait-what`. An upstream edit to it shows up as a modify/delete conflict. `git rm` it again. |
 | `ketchup`, `ketchup-video` | Dropped | Not wanted. An upstream edit to either shows up as a modify/delete conflict. `git rm` it again. |
@@ -55,6 +55,7 @@ Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://g
 
 One line per skill changed beyond the rules above, newest first.
 
+- `explain-the-number`: restored from the dropped principles, linked from `let-him-cook`'s Perf recipe and `no-prose` Step 3. Replaces the `benchmark-checklist` link with an inline line.
 - `how`: reads `GLOSSARY.md` first when it exists and uses its terms.
 - `interrogate`: uses `GLOSSARY.md` terms in the intent and findings when the file exists, and inlines worktree dispatch and verification without `arena`.
 - `no-comments`: drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
@@ -88,7 +89,7 @@ git merge upstream
 
 When resolving conflicts:
 
-- Git tracks the kept 10 principles as renames of `principle-<name>/SKILL.md` to `principles/<name>.md`, so it usually carries upstream edits across on its own. Check the result anyway.
+- Git tracks the kept 11 principles as renames of `principle-<name>/SKILL.md` to `principles/<name>.md`, so it usually carries upstream edits across on its own. Check the result anyway.
 - A modify/delete conflict on a dropped skill means upstream edited it. Read the change, then `git rm` it again unless you want it back.
 - A new upstream skill arrives as a new folder. Apply the rules above before keeping it, and add it to the tables here.
 

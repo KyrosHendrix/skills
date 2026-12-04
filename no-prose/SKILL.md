@@ -31,7 +31,7 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 **Dispatch** (only when the user asks): run this step with subagents. Without that request, skip it.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
-2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
+2. Pre-register the prune rule before running any arm, per [explain-the-number](../principles/explain-the-number.md). For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
 3. Run 3 fresh isolated replicates per condition, one subagent each, on clean commits that differ only in the text under test:
    - Condition A has the full current instructions and skills.
    - Condition B has domain-only instructions.

@@ -91,7 +91,7 @@ A real bug or missing feature found on the way gets split out.
 
 ### Perf issue
 
-1. Measure a baseline and confirm the workload runs, errors are zero, and results repeat.
+1. Measure a baseline and confirm the workload runs, errors are zero, and results repeat. Before you trust it, explain the number per [explain-the-number](../principles/explain-the-number.md).
 2. Trace the code to ground hypotheses.
 3. Try fixes in this order, cheapest first, and stop at the first that meets the target:
    1. Don't do it.
@@ -101,7 +101,7 @@ A real bug or missing feature found on the way gets split out.
    5. Do it when they're not looking.
    6. Do it concurrently.
    7. Do it cheaper.
-4. Measure each attempt before trying the next. If a fix crosses a function boundary, sketch the new shape first.
+4. Measure each attempt before trying the next, and explain each new number the same way. If a fix crosses a function boundary, sketch the new shape first.
 
 **Reply:** the baseline number, the new number, the difference, and where the measurement lives.
 
