@@ -111,6 +111,7 @@ Not feature work. Run these when the code feels hard to work in.
 
 - **Hard to read or change** → the Refactoring recipe. It pins behavior first and reverts anything that doesn't lower reader load.
 - **Comments that restate the code** → [no-comments](../no-comments/SKILL.md) over the files in question.
+- **Agent docs bloated or stale** → [no-prose](../no-prose/SKILL.md) over `AGENTS.md`, `CLAUDE.md`, rules, and skills.
 - **The words drifted** → [domain-modeling](../domain-modeling/SKILL.md) to sharpen `GLOSSARY.md` and replace stale ADRs.
 
 ## References underneath

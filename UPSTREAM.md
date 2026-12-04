@@ -58,6 +58,7 @@ One line per skill changed beyond the rules above, newest first.
 - `how`: reads `GLOSSARY.md` first when it exists and uses its terms.
 - `interrogate`: uses `GLOSSARY.md` terms in the intent and findings when the file exists, and inlines worktree dispatch and verification without `arena`.
 - `no-comments`: drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
+- `no-prose`: runs Steps 1, 2, and 4 inline and puts the blinded ablation (Step 3) behind **Dispatch**. Inlines the `encode-lessons-in-structure` principle, drops the `poteto-mode` eval playbook link, and grades with a separate judge subagent instead of a model from another vendor.
 - `sharpen`: uses `GLOSSARY.md` terms in the rewritten prompt when the file exists.
 - `tdd`: names the regression test with `GLOSSARY.md` terms when the file exists.
 - `why`: uses `GLOSSARY.md` terms when the file exists.
