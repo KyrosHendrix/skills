@@ -7,7 +7,7 @@ Most skills here are a port of [pstack](https://github.com/cursor/plugins/tree/m
 | Field | Value |
 | --- | --- |
 | Upstream repo | `https://github.com/cursor/plugins`, path `pstack/` |
-| Last synced commit | `b7b93c3` (2026-11-26) |
+| Last synced commit | `eae858f` (2026-12-04) |
 | Git branch holding upstream as published | `upstream` |
 | Git branch holding this folder | `dev` (work lands here; `main` changes only through a PR from `dev`) |
 
@@ -26,7 +26,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | Upstream | Here | Why |
 | --- | --- | --- |
 | 24 `principle-*/SKILL.md` skills | A `principles/` reference folder, one `<name>.md` per principle, with no index and no skill entry | Skills link the file they need at the step that needs it, so nothing loads on its own. Upstream edits to `principle-<name>/SKILL.md` go into `principles/<name>.md` by hand. |
-| `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-migrate-callers-then-delete-legacy-apis`, `principle-never-block-on-the-human`, `principle-outcome-oriented-execution`, `principle-redesign-from-first-principles`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add` | Dropped | Each repeats another skill or the default behavior, or no step links to it. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
+| `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-migrate-callers-then-delete-legacy-apis`, `principle-never-block-on-the-human`, `principle-outcome-oriented-execution`, `principle-redesign-from-first-principles`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add` | Dropped | Each repeats another skill or the default behavior, or no step links to it. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
 | `automate-me` | Dropped | Not wanted. |
 | `bro` | Dropped | Replaced by Matt Pocock's `wait-what`. An upstream edit to it shows up as a modify/delete conflict. `git rm` it again. |
 | `ketchup`, `ketchup-video` | Dropped | Not wanted. An upstream edit to either shows up as a modify/delete conflict. `git rm` it again. |
@@ -55,9 +55,11 @@ Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://g
 
 One line per skill changed beyond the rules above, newest first.
 
+- `explain-the-number`: restored from the dropped principles, linked from `let-him-cook`'s Perf recipe and `no-prose` Step 3. Replaces the `benchmark-checklist` link with an inline line.
 - `how`: reads `GLOSSARY.md` first when it exists and uses its terms.
 - `interrogate`: uses `GLOSSARY.md` terms in the intent and findings when the file exists, and inlines worktree dispatch and verification without `arena`.
 - `no-comments`: drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
+- `no-prose`: runs Steps 1, 2, and 4 inline and puts the blinded ablation (Step 3) behind **Dispatch**. Inlines the `encode-lessons-in-structure` principle, drops the `poteto-mode` eval playbook link, and grades with a separate judge subagent instead of a model from another vendor.
 - `sharpen`: uses `GLOSSARY.md` terms in the rewritten prompt when the file exists.
 - `tdd`: names the regression test with `GLOSSARY.md` terms when the file exists.
 - `why`: uses `GLOSSARY.md` terms when the file exists.
@@ -87,7 +89,7 @@ git merge upstream
 
 When resolving conflicts:
 
-- Git tracks the kept 10 principles as renames of `principle-<name>/SKILL.md` to `principles/<name>.md`, so it usually carries upstream edits across on its own. Check the result anyway.
+- Git tracks the kept 11 principles as renames of `principle-<name>/SKILL.md` to `principles/<name>.md`, so it usually carries upstream edits across on its own. Check the result anyway.
 - A modify/delete conflict on a dropped skill means upstream edited it. Read the change, then `git rm` it again unless you want it back.
 - A new upstream skill arrives as a new folder. Apply the rules above before keeping it, and add it to the tables here.
 
@@ -100,7 +102,7 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 | Field | Value |
 | --- | --- |
 | Upstream repo | `https://github.com/mattpocock/skills` |
-| Base commit | `fe3b143` (2026-11-30) |
+| Base commit | `5da0a43` (2026-12-04) |
 
 | Ours | His source | What we changed |
 | --- | --- | --- |
@@ -113,8 +115,8 @@ To check for an update:
 
 ```bash
 W=/tmp/matt-sync && rm -rf $W && git clone -q https://github.com/mattpocock/skills $W
-git -C $W log --oneline fe3b143..HEAD -- skills/engineering/pr skills/productivity/grill-me skills/productivity/grilling skills/engineering/domain-modeling skills/productivity/wait-what
-git -C $W diff fe3b143..HEAD -- <his source path>
+git -C $W log --oneline 5da0a43..HEAD -- skills/engineering/pr skills/productivity/grill-me skills/productivity/grilling skills/engineering/domain-modeling skills/productivity/wait-what
+git -C $W diff 5da0a43..HEAD -- <his source path>
 ```
 
 Port each change into our skill and keep what the table says we changed. Apply the three rules above to new text. Then set "Base commit" to his latest commit. A new skill of his that we take gets a row here.
