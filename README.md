@@ -16,6 +16,7 @@ flowchart LR
     R -->|new behavior| F[Feature]
     R -->|reshape| X[Refactoring]
     R -->|slow| P[Perf issue]
+    R -->|verdict| V[Review]
     B --> B1[reproduce] --> B2[trace + why] --> B3[failing test] --> B4[root-cause fix] --> B5[rerun repro]
 ```
 

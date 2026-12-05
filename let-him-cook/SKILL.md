@@ -1,38 +1,40 @@
 ---
 name: let-him-cook
-description: "Ask which skill or flow fits a coding task, then run it inline: investigation, bug fix, feature, refactoring, or perf issue, from first restatement to PR. A router over the skills in this repo. Use at the start of any nontrivial coding task, when unsure which skill applies, or for /let-him-cook."
+description: "Pick the skill or flow that fits a task, then run it inline: investigation, bug fix, feature, refactoring, perf issue, or review. A router over the skills in this repo. Use at the start of any nontrivial task, when unsure which skill applies, or for /let-him-cook."
 ---
 
 # Let him cook
 
 This skill runs inline, so you do every step yourself. Spawn subagents only when the user asks for it, per the Delegation section of [HARNESSES.md](../HARNESSES.md), which also maps tool and path terms.
 
-This skill holds no technique of its own. It picks which of the other skills to run, and in what order. Before you state what a skill does or recommend one, read its `../<name>/SKILL.md`: the summaries here are for orientation only. Reading also works for skills marked slash-command only, which the `Skill` tool refuses.
+This skill holds no technique of its own. It picks which of the other skills to run, and in what order. Before you state what a skill does or recommend one, read its `../<name>/SKILL.md`: the summaries here are for orientation only.
 
-Then recommend **one** skill or one short sequence for the task, say why in a sentence, and name the skill that comes after it. Don't list the whole map back. Then run it.
+Then recommend **one** skill or one short sequence for the task, say why in a sentence, and name the skill that comes after it. Don't list the whole map back. Then run it. A one-step task, such as a quick lookup or a one-line edit, skips the flow: say so in one line and do it.
+
+Make every call that the code, the repo, or a run can settle. Leave the user only product or preference choices, each with your pick.
 
 If the project has a `GLOSSARY.md`, read it first and use its terms for anything you name or write. Commit, push, or open a PR only when the user asked for it. The always-loaded instructions win over any step here.
 
-A **flow** is a path through the skills. Most coding tasks travel one **main flow**, from task to shipped. Some skills are **upkeep** you run on code that already exists, some are **references** that sit underneath everything, and a few stand alone.
+A **flow** is a path through the skills. Most tasks travel one **main flow**, from task to shipped. [References](#references-underneath) sit underneath every step, and [Common situations](#common-situations) maps what the user says to a recipe or skill.
 
 ## The main flow: task → ship
 
-1. **Get the goal right.** Restate the goal and the smallest change you expect to meet it, per [in-your-own-words](../in-your-own-words/SKILL.md). Don't wait for confirmation. Detour only when the task needs it:
+1. **Get the goal right.** Restate the goal and the smallest change you expect to meet it. Don't wait for confirmation. Detour only when the task needs it:
    - **[sharpen](../sharpen/SKILL.md)** when the task is shallow or vague and a deeper version is worth more than a bigger one.
    - **[grill-me](../grill-me/SKILL.md)** when decisions are open that only the user can settle.
    - **[sdd](../sdd/SKILL.md)** when the user wants a written spec first. It stops before code.
 
-2. **Build it.** Match the task to one [recipe](#recipes), then open a todo list whose first items are its steps. A step you skip stays in the list as `skip: <reason>`.
+2. **Build it.** Match the task to one [recipe](#recipes), then open a todo list with the recipe's steps, followed by steps 3 to 5 below unless the recipe is read-only. A step you skip stays in the list as `skip: <reason>`.
    - **Investigation** for a question about how or why something works, or which option to pick.
    - **Bug fix** for a defect.
-   - **Feature** for new behavior.
+   - **Feature** for new behavior, including a new or changed skill or agent doc.
    - **Refactoring** when the structure changes and the behavior must not.
    - **Perf issue** when something is too slow.
+   - **Review** for a verdict on a change, PR, doc, or skill.
 
 3. **Try to break it.** Before calling it done:
-   - **[tdd](../tdd/SKILL.md)** when the behavior has a cheap local test target.
-   - Verify against the running app, per [prove-it-works](../principles/prove-it-works.md), and run any project verification skill covering the change.
-   - **[interrogate](../interrogate/SKILL.md)** only when nothing can run yet. Keep only the findings a run proves.
+   - Verify against the running app, per [prove-it-works](../principles/prove-it-works.md), and run the project's checks: any verification skill covering the change, or the checks its `AGENTS.md` lists. When tests can't reach concurrency, retries, state machines, parsers, or invariants, run the project's formal verification skill when it has one.
+   - Settle a contested design with a check that runs, not with review opinions. Run **[interrogate](../interrogate/SKILL.md)** only when nothing can run yet, and keep only the findings a run proves.
 
 4. **Ship it clean.**
    - **[no-comments](../no-comments/SKILL.md)** on code with comments, before review.
@@ -72,8 +74,6 @@ When implementing a spec file that has a `STATUS` line and a `Verification` tabl
 2. Name the data shape first, per [model-the-domain](../principles/model-the-domain.md).
 3. If the code crosses a function boundary, sketch the types, signatures, and module boundaries first.
 4. Build in small units and verify each before the next.
-5. Verify against the running app, per [prove-it-works](../principles/prove-it-works.md). Run any project verification skill covering the change, such as `verify-<app>` or a local formal check.
-6. Settle a contested design with a check that runs, not with review opinions. When tests are not enough for concurrency, retries, state machines, parsers, unsafe code, or invariants, run the project's formal verification skill when it has one. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet, and keep only the findings a run proves.
 
 **Reply:** what you built, what you chose and why, and the decisions still open.
 
@@ -105,14 +105,18 @@ A real bug or missing feature found on the way gets split out.
 
 **Reply:** the baseline number, the new number, the difference, and where the measurement lives.
 
-## Upkeep: code that already exists
+### Review
 
-Not feature work. Run these when the code feels hard to work in.
+Read-only unless the user asked for fixes.
 
-- **Hard to read or change** → the Refactoring recipe. It pins behavior first and reverts anything that doesn't lower reader load.
-- **Comments that restate the code** → [no-comments](../no-comments/SKILL.md) over the files in question.
-- **Agent docs bloated or stale** → [no-prose](../no-prose/SKILL.md) over `AGENTS.md`, `CLAUDE.md`, rules, and skills.
-- **The words drifted** → [domain-modeling](../domain-modeling/SKILL.md) to sharpen `GLOSSARY.md` and replace stale ADRs.
+1. Read the whole target and what it touches, not only the diff: the callers of changed code, or every skill and principle a skill links.
+2. Look for wrong behavior, contradictions between parts, cases nothing handles, repeated text, and dead text. For code, attack it from at least two angles, per [interrogate](../interrogate/SKILL.md).
+3. Prove each finding with a run, a grep, or a `file:line` quote. Grep the whole repo before you call something missing. Drop what you can't prove.
+4. Rank the findings, most severe first.
+
+If the findings call for changes, offer one recommended set of fixes, not a menu. On a yes, switch to the recipe each fix needs.
+
+**Reply:** the verdict first, then each finding with its proof, then the fixes you recommend.
 
 ## References underneath
 
@@ -124,13 +128,7 @@ The recipes lean on these. Reach for one directly when the **knowledge**, not a 
 | Designing types | [type-system-discipline](../principles/type-system-discipline.md) |
 | Editing `.ts`, `.tsx`, `.py`, `.pyi`, or `.rs` files | [typescript-best-practices](../typescript-best-practices/SKILL.md) for `.ts` and `.tsx`, [python-best-practices](../python-best-practices/SKILL.md) for `.py` and `.pyi`, [rust-best-practices](../rust-best-practices/SKILL.md) for `.rs` |
 | State-changing operations that can retry or stop mid-run | [make-operations-idempotent](../principles/make-operations-idempotent.md) |
-| Changing code covered by a project verification skill | Run that project skill to recheck the change. |
-| A contested design or high-stakes invariant | Run a project verification skill. Run [interrogate](../interrogate/SKILL.md) only when nothing can run yet. |
 | Any reply to the user | [unslop](../unslop/SKILL.md) |
-
-## Standalone
-
-- **[wait-what](../wait-what/SKILL.md)** when your last message didn't land. Re-pitch it, then pick the flow back up.
 
 ## Common situations
 
@@ -139,13 +137,17 @@ The recipes lean on these. Reach for one directly when the **knowledge**, not a 
 | "How does this work?" / "Where should this live?" | Investigation, with [how](../how/SKILL.md) |
 | "Why is it like this?" / "When did this break?" | Investigation, with [why](../why/SKILL.md) |
 | "This is broken" | Bug fix |
-| "Add X" / "Build X" | Feature |
-| "Clean this up" | Refactoring |
+| "Add X" / "Build X" / "Write a skill for X" | Feature |
+| "Clean this up" / "Make this code better" / "This is hard to change" | Refactoring |
 | "It's slow" | Perf issue |
-| "Make this better" / "Is this the right task?" | [sharpen](../sharpen/SKILL.md) |
+| "Review this" / "Should we improve this?" | Review |
+| "Tear this apart" | [interrogate](../interrogate/SKILL.md) |
+| "Is this the right task?" / "Go deeper" | [sharpen](../sharpen/SKILL.md) |
 | "Grill me on this plan" | [grill-me](../grill-me/SKILL.md) |
 | "Write a spec first" | [sdd](../sdd/SKILL.md), then Feature |
 | "Write a failing test first" | [tdd](../tdd/SKILL.md) |
-| "Tear this apart" | [interrogate](../interrogate/SKILL.md) |
+| "These comments just restate the code" | [no-comments](../no-comments/SKILL.md) |
+| "Our agent docs are bloated or stale" | [no-prose](../no-prose/SKILL.md) over `AGENTS.md`, `CLAUDE.md`, rules, and skills |
+| "The words drifted" | [domain-modeling](../domain-modeling/SKILL.md) |
 | "Open a PR" | [pr](../pr/SKILL.md) |
-| "What did you mean?" | [wait-what](../wait-what/SKILL.md) |
+| "What did you mean?" | [wait-what](../wait-what/SKILL.md), then pick the flow back up |

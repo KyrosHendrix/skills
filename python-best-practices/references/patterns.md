@@ -223,7 +223,7 @@ def parse_order(payload: object) -> Order:
             raise ValueError(f"not an order: {payload!r}")
 ```
 
-`bool` is a subclass of `int`, so `int(quantity)` alone accepts `true`. When a third-party stub is wrong, use your checker's coded ignore with the reason: `# pyright: ignore[reportUnknownVariableType]` or `# type: ignore[no-untyped-call]`, followed by why.
+`bool` is a subclass of `int`, so `int(quantity)` alone accepts `true`. An `assert` that only silences the checker is stripped under `python -O`. When a third-party stub is wrong, use your checker's coded ignore with the reason: `# pyright: ignore[reportUnknownVariableType]` or `# type: ignore[no-untyped-call]`, followed by why. Python has no `satisfies`: annotate the variable with the target type instead of casting, and accept that literals widen to the annotation.
 
 ## Narrowing hierarchy
 
@@ -300,7 +300,7 @@ def label(status: Status) -> str:
             assert_never(status)
 ```
 
-Add a member to `Status` and the checker flags `assert_never`. Without the default arm, a `match` used as a statement, or in a function returning `None`, falls through silently.
+Add a member to `Status` and the checker flags `assert_never`. Pyright in strict mode also flags a non-exhaustive `match`, but mypy and pyright's basic mode don't: there, without the default arm, a `match` used as a statement, or in a function returning `None`, falls through silently.
 
 ## Boundary validation
 
@@ -340,7 +340,7 @@ def run(settings: Settings) -> list[Path]:
     return sorted(settings.input_dir.iterdir())[: settings.limit]
 ```
 
-`argparse.Namespace` attributes are `Any`, so a typo like `namespace.inptu_dir` type-checks. Reading it as `Mapping[str, object]` forces a real narrow. `run` doesn't re-check the directory or the limit; `Settings` already guarantees both.
+`argparse.Namespace` attributes are `Any`, so a typo like `namespace.inptu_dir` type-checks. Reading it as `Mapping[str, object]` forces a real narrow. Don't type raw input as `dict[str, object]`: `dict` is invariant, so it rejects a caller's `dict[str, str]`. `run` doesn't re-check the directory or the limit; `Settings` already guarantees both.
 
 ## Schema-derived types
 
@@ -416,7 +416,7 @@ Pass the owning model (here a pydantic model; in practice often generated from O
 ## Keyword-only args
 
 ```python
-# Don't. transfer(b, a, amount) compiles and moves money the wrong way.
+# Don't. transfer(b, a, amount) type-checks and moves money the wrong way.
 def transfer(source: AccountId, target: AccountId, amount: Decimal) -> None: ...
 ```
 
