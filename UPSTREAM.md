@@ -93,7 +93,7 @@ When resolving conflicts:
 - A modify/delete conflict on a dropped skill means upstream edited it. Read the change, then `git rm` it again unless you want it back.
 - A new upstream skill arrives as a new folder. Apply the rules above before keeping it, and add it to the tables here.
 
-Finish by updating "Last synced commit" in this file, committing, and pushing both branches with `git push origin dev upstream`. Then update the other clones (see below).
+Finish by updating "Last synced commit" in this file, committing, and pushing both branches with `git push origin dev upstream`.
 
 ## Matt Pocock's skills
 
@@ -121,12 +121,6 @@ git -C $W diff 4536c43..HEAD -- <his source path>
 
 Port each change into our skill and keep what the table says we changed. Apply the three rules above to new text. Then set "Base commit" to his latest commit. A new skill of his that we take gets a row here.
 
-## Three clones
+## One clone
 
-`~/.claude/skills` (Claude Code), `~/.agents/skills` (Codex and others), and `~/.gemini/config/skills` (Gemini) are separate clones of the same GitHub repo. Work in one, push both branches, then update each of the others before you change anything there:
-
-```bash
-cd ~/.gemini/config/skills   # each clone you didn't work in
-git pull --ff-only
-git fetch origin upstream:upstream
-```
+`~/.agents/skills` is the clone. `~/.claude/skills` and `~/.gemini/config/skills` are symlinks to it, so Claude Code, Codex, and Gemini read the same files. Work and push from `~/.agents/skills`; there is nothing to sync afterward.
