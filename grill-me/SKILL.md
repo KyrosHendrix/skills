@@ -34,7 +34,7 @@ Give multiple-choice options `(a)`, `(b)`, ... for every question, pick one as r
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), look it up yourself before you ask that round; don't ask the user for anything you could look up. **Dispatch** (only when the user asks): send a sub-agent with a fresh context window to find the fact, and don't block on it. A running exploration is an unsettled prerequisite, so only the questions downstream of it wait for its report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), look it up yourself before you ask that round; don't ask the user for anything you could look up. **Dispatch** (only when the user asks): send a sub-agent with a fresh context window to find the fact. The _decisions_ are the user's: put each to them and wait.
 
 If the project has a `GLOSSARY.md`, use its terms. When a round settles what a term means, update the glossary per [domain-modeling](../domain-modeling/SKILL.md).
 
