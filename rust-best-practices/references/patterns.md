@@ -1,6 +1,6 @@
 # Rust patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the [type-system-discipline](../../principles/type-system-discipline.md) and [boundary-discipline](../../principles/boundary-discipline.md) principles. Each "Do" block is self-contained and passes `cargo clippy --all-targets -- -D warnings` on Rust 2024 edition.
+Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the [type-system-discipline](../../principles/type-system-discipline.md) and [boundary-discipline](../../principles/boundary-discipline.md) principles. Each "Do" block is self-contained and passes `cargo clippy --all-targets -- -D warnings` on Rust 2024 edition as a library crate with `#![allow(dead_code)]`, since most items are private, and with `serde`, `serde_json`, `thiserror`, `tracing`, and `tempfile` available.
 
 ## Enums over flag bags
 
@@ -413,16 +413,16 @@ pub fn load_port(path: &Path) -> Result<u16, ConfigError> {
 }
 ```
 
-Avoid `let _ = fallible_call();` unless ignoring the error is intentional and obvious. In a zero-dependency library, implement `std::fmt::Display` and `std::error::Error` directly instead of adding `thiserror`.
+Discard an error with `let _ = fallible_call();` only on purpose, with a comment saying why. When the crate doesn't already use `thiserror`, implement `std::fmt::Display` and `std::error::Error` by hand instead of adding it.
 
 ## Borrow in signatures
 
-Accept borrowed slice types in function parameters so callers don't have to allocate or own a specific container.
+Take a borrow when the function only reads its argument, so callers don't have to clone or give up ownership to call it.
 
 ```rust
-// Don't. Forces callers with &str or a slice to allocate a String and Vec.
-fn has_tag(needle: &String, tags: &Vec<String>) -> bool {
-    tags.iter().any(|t| t == needle)
+// Don't. Takes ownership it only reads, so every caller clones to call it.
+fn has_tag(needle: String, tags: Vec<String>) -> bool {
+    tags.contains(&needle)
 }
 ```
 
@@ -650,7 +650,7 @@ Fake only what can't run locally: network calls, paid APIs, clocks, and hardware
 
 ## Structured telemetry
 
-Log structured fields with `tracing` (or the crate's existing logger) so operators can filter by id or file name. Never log secrets or personal data.
+Log structured fields with the crate's existing logger, or `tracing` when it has none, so operators can filter by id or file name. Never log secrets or personal data.
 
 ```rust
 // Don't. Unstructured stdout noise inside a library function.
