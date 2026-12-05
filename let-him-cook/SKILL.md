@@ -11,7 +11,7 @@ This skill holds no technique of its own. It picks which of the other skills to 
 
 Then recommend **one** skill or one short sequence for the task, say why in a sentence, and name the skill that comes after it. Don't list the whole map back. Then run it. A one-step task, such as a quick lookup or a one-line edit, skips the flow: say so in one line and do it.
 
-Make every call that the code, the repo, or a run can settle. Leave the user only product or preference choices, each with your pick.
+Be empirical: trust what you observed over what you inferred or remember, and say which claims you didn't check. Make every call that the code, the repo, or a run can settle. Leave the user only product or preference choices, each with your pick.
 
 If the project has a `GLOSSARY.md`, read it first and use its terms for anything you name or write. Commit, push, or open a PR only when the user asked for it. The always-loaded instructions win over any step here.
 
