@@ -2,7 +2,7 @@
 
 **A curated set of agent skills for Claude Code, Codex, and Cursor, where one agent does the work in one context.** Most of the skills are adapted from [Lauren Tan](https://github.com/poteto)'s [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills), and [the rest come from other places](#where-it-came-from).
 
-You describe the task. `let-him-cook` picks the recipe, runs the right skills in order, and tries to break the result before calling it done.
+You describe the task. `let-him-cook` sets how the agent works: it restates the goal, picks the recipe, runs the right skills in order, and tries to break the result before calling it done.
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ You don't need to remember the other skills. Call one by its slash command, like
 
 | Skill | What it does |
 | --- | --- |
-| [let-him-cook](let-him-cook/SKILL.md) | Recommends the skill or flow that fits the task, then runs the skills below in order. |
+| [let-him-cook](let-him-cook/SKILL.md) | The working style for every task: the order to work in, triggers, principles, when to act without asking, and how to reply. Picks the recipe that fits, then runs the skills below in order. |
 
 ### Understand it
 
@@ -125,7 +125,7 @@ A skill with more than one source appears in each of its rows.
 
 | Source | Skills | What changed |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [no-prose](no-prose/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) draws on the ideas in `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` takes ideas from the `poteto-mode` playbooks and drops the delegation. The [principles](principles/) come from pstack too. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [no-prose](no-prose/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) is adapted from `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` follows the shape of `poteto-mode` (task order, triggers, principles, autonomy, reply style, and recipes) and runs inline. The [principles](principles/) come from pstack too. |
 | [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) as [pr](pr/SKILL.md), [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) as [grill-me](grill-me/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) as [domain-modeling](domain-modeling/SKILL.md), and [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) as [wait-what](wait-what/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, uses `(a)`/`(b)` multiple-choice options with a recommendation, finds facts inline, and uses the project glossary. The other two are as published (minus extra frontmatter). |
 | [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
 | [Dex Horthy](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)'s `show-me` (Humanlayer) | [pr](pr/SKILL.md) | Credited as a source of `pr`. |
