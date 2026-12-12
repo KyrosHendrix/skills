@@ -5,27 +5,29 @@ description: Python best practices. Use when reading or editing any .py or .pyi 
 
 # Python best practices
 
-Apply the [type-system-discipline](../principles/type-system-discipline.md) principle first. Assumes Python 3.13+. When the repo's `requires-python` is older, import `TypeIs`, `assert_never`, and `Unpack` from `typing_extensions` if it's a runtime dependency (pydantic pulls it in), and otherwise use only the features that version allows (version gates are noted below).
+Apply [type-system-discipline](../principles/type-system-discipline.md) first. Use the simplest type that rules out a real mistake. Annotations guide the checker. Validate external values at runtime.
+
+Examples target Python 3.13. Follow the repo's minimum Python version and type checker. Use `typing_extensions` for supported backports when available at runtime.
 
 | Rule | Summary |
 |------|---------|
-| Discriminated unions | Model variants as `@dataclass(frozen=True)` classes, each with a `kind: Literal["..."]` field, joined in a union. Narrow with `match` (3.10+). No optional-field bags. |
-| Branded types | Give distinct `str` or `int` domain values their own `NewType` so they can't be swapped. `NewType` does no runtime check and fails `isinstance`, so create it only inside a validating parser at the boundary. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `tuple[T, *tuple[T, ...]]` (3.11+) for non-empty, `tuple[T, T]` for a pair, `start` plus a duration branded non-negative for a range. Not a runtime guard. |
-| Simplest total type | Keep `Sequence[T]` while every operation on it stays total. Strengthen to a non-empty type only where the loose type forces a `cast`, an `assert`, a `# type: ignore`, or a "should never happen" `raise`. |
-| `object` over `Any` | External data is `object` until parsed. `Any` switches the checker off for everything it touches. `bool` is an `int`, so an `int` check on parsed data must also exclude `bool`. |
+| Discriminated unions | Give mutually exclusive states separate classes with only their own fields. Match on the class (3.10+). Add a `Literal` tag when a wire format or mapping needs one. |
+| Branded types | Use `NewType` for easily confused IDs. Create each in a validating parser. If every caller must go through validation at runtime, use a class that validates on construction. |
+| Constructive modeling | Express pairs as `tuple[T, T]` and non-empty tuples as `tuple[T, *tuple[T, ...]]` (3.11+). Check lengths when parsing untyped input. |
+| Simplest total type | Keep `Sequence[T]` when empty input works. A checker can accept `items[0]` even when the sequence is empty. Return `T \| None` if absence is normal, or require non-empty input if the caller must supply it. |
+| `object` over `Any` | Treat untyped input as `object` until parsed. For integer fields that exclude booleans, reject `bool` explicitly because it subclasses `int`. |
 | Schemas before guards | Before hand-writing `isinstance` checks on nested dicts, use the repo's schema library (pydantic, msgspec) and let one model own both validation and the type. `TypedDict` validates nothing at runtime. |
-| No `cast` or bare ignores | `typing.cast`, `# type: ignore`, and an `assert` that only silences the checker are crashes waiting. Narrow or parse instead. For a wrong library stub, use a coded ignore with the reason. In place of `satisfies`, annotate the variable with the target type. |
-| Narrowing hierarchy | `match` on a discriminant or class pattern > `isinstance` / `is None` > `TypeIs` guard > `cast` after validation. Handle `X \| None` once, by returning, defaulting, or raising, then pass the narrowed value on. |
-| Type guards | Use `TypeIs[T]` (3.13+) over `TypeGuard[T]` (3.10+); it narrows both branches. A guard must verify its claim. A lying guard is worse than `cast` because the bug hides behind a name that says it's safe. Name them `is_x` or `has_x`. |
+| No unchecked casts | Check typed expressions with annotations. Parse untyped input. Neither `cast` nor an annotation validates a value at runtime, and `python -O` removes assertions. Scope any stub workaround to the diagnostic and explain why. |
+| Narrowing | Prefer class patterns, `isinstance` and `is None` when they express the check. Handle `None` once, then pass the narrowed value on. |
+| Type guards | Use `TypeIs[T]` (3.13+) only if `T` is assignable to the input type and the predicate accepts every `T` and nothing else. Use `TypeGuard[T]` (3.10+) when only a positive result proves the type. |
 | Exhaustiveness | End a `match` over a union, `Literal`, or enum with `case _: assert_never(x)` (3.11+) so the checker errors when a new variant is added. |
-| Boundary validation | Parse where data crosses in (JSON, config, CLI args, env, API rows) into a named domain type. `Mapping[str, object]`, not the invariant `dict[str, object]`, stops at that parse. Trust types inside. See the [boundary-discipline](../principles/boundary-discipline.md) principle. |
-| Schema-derived types | Pass the model a schema already owns (pydantic, OpenAPI, protobuf, ORM) instead of redeclaring its shape. In place of `Pick` and `Omit`, use a `Protocol` for a few attributes, `ParamSpec` (3.10+; `[**P]` 3.12+) to forward a signature, and `Unpack[TypedDict]` (3.12+) for shared keyword arguments. |
-| Keyword-only args | Put `*` before parameters that share a type or aren't obvious from position, so callers pass names. Skip on hot paths and one-argument helpers. |
-| Closed sets | A status, mode, or kind is a `StrEnum` (3.11+) or a `Literal`, never a bare `str`. Prefer `StrEnum` when you must parse from text, so the values are listed once. |
+| Boundary validation | Parse JSON, config, CLI args, env and database rows into domain types. Accept `Mapping[str, object]` for read-only string-keyed input. Trust the parsed result inside. See [boundary-discipline](../principles/boundary-discipline.md). |
+| Schema-derived types | Reuse the owning model or convert it at the boundary. Use `Protocol` for a shared subset of attributes, `ParamSpec` (3.10+) to forward a signature and `Unpack[TypedDict]` (3.12+) for shared keyword arguments. |
+| Keyword-only args | Put `*` before parameters callers can easily swap or misread. Keep familiar positional conventions. |
+| Closed sets | Use `Literal` for a fixed set of values or `StrEnum` (3.11+) when parsing text. Keep `str` for open-ended values. |
 | `Path` for files | Convert `str` or `os.PathLike[str]` to `pathlib.Path` at the boundary. Internal functions take `Path`, not `str \| Path`. |
-| Modern annotations | `list[str]`, `X \| None` (3.10+), `type Alias = ...` and `def f[T]` (3.12+). No `List`, `Dict`, `Optional`, `Union`, or `TypeVar` boilerplate. Annotate every parameter except `self` and `cls`, and every public return. |
-| Real tests | Don't mock what you can run. Use the repo's test runner with real files in `tmp_path`. Fake only what can't run locally: network, paid APIs, clocks, hardware. |
-| Structured logging | `logger = logging.getLogger(__name__)` per module, or the repo's structured logger, with enough non-secret context and ids to debug. No `print` and no `logging.basicConfig` in library code; `print` is for a CLI's stdout only. |
+| Modern annotations | Annotate public signatures. Prefer `list[str]`, `X \| None` (3.10+), `type Alias = ...` and `def f[T]` (3.12+) where supported. |
+| Real tests | Use the repo's test runner and real temporary files. Fake only what you can't run locally. Test rejected inputs at the parser and normal domain values in the core. |
+| Structured logging | Use the repo's logger or `logging.getLogger(__name__)` with `extra` for named fields. Keep secrets out of logs. Configure handlers and print CLI output at the entry point. |
 
-Examples: `references/patterns.md`.
+See [examples](./references/patterns.md). Run the repo's checker and tests. For a new variant, verify that an omitted case fails checking. For a parser, try an invalid value that has the right shape.

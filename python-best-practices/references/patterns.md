@@ -1,10 +1,10 @@
 # Python patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the [type-system-discipline](../../principles/type-system-discipline.md) and [boundary-discipline](../../principles/boundary-discipline.md) principles. Each "Do" block is self-contained and passes pyright in strict mode on Python 3.13.
+Each recommended block stands alone and passes strict Pyright on Python 3.13. The schema examples use Pydantic v2. See [type-system-discipline](../../principles/type-system-discipline.md) and [boundary-discipline](../../principles/boundary-discipline.md).
 
 ## Discriminated unions
 
-Model variants with a literal `kind`. Every variant has the field and each value is unique, so contradictory states can't exist.
+When states are mutually exclusive, let each class carry just the fields valid in that state.
 
 ```python
 # Don't. A flag plus optionals lets loading=True and error="x" coexist.
@@ -17,24 +17,22 @@ class DiffState:
 
 ```python
 from dataclasses import dataclass
-from typing import Literal, assert_never
+from typing import assert_never
 
 
 @dataclass(frozen=True)
 class Loading:
-    kind: Literal["loading"] = "loading"
+    pass
 
 
 @dataclass(frozen=True)
 class Ready:
     diff: str
-    kind: Literal["ready"] = "ready"
 
 
 @dataclass(frozen=True)
 class Failed:
     error: str
-    kind: Literal["failed"] = "failed"
 
 
 type DiffState = Loading | Ready | Failed
@@ -52,11 +50,11 @@ def render(state: DiffState) -> str:
             assert_never(state)
 ```
 
-Pick one discriminant name (`kind`) and stick to it. Class patterns narrow on their own; the `kind` field keeps the variant visible in serialized data.
+Class patterns distinguish these variants. Add `Cancelled` to the union without handling it and the checker flags `assert_never(state)`. If a wire format requires a `kind` tag, parse it into the corresponding class at the boundary.
 
 ## Branded types
 
-`NewType` keeps two `str` values apart at type-check time. It is an identity function at runtime, so the parser is the only place that creates one.
+`NewType` keeps two `str` values apart during type checking. It returns its argument unchanged at runtime.
 
 ```python
 from typing import NewType
@@ -69,18 +67,18 @@ def parse_agent_id(raw: str) -> AgentId:
     try:
         return AgentId(str(UUID(raw)))
     except ValueError as err:
-        raise ValueError(f"invalid agent id: {raw!r}") from err
+        raise ValueError("invalid agent id") from err
 
 
 def agent_url(agent_id: AgentId) -> str:
     return f"/agents/{agent_id}"
 ```
 
-Never write `AgentId(raw)` outside the parser. `isinstance(x, AgentId)` raises `TypeError`.
+The checker rejects `agent_url("bad")` but accepts `agent_url(AgentId("bad"))`. Keep `AgentId(...)` inside the parser. `isinstance(x, AgentId)` raises `TypeError`.
 
 ## Constructive modeling
 
-Build the type from parts that are all legal instead of checking a loose type at runtime.
+Use tuple shapes for length constraints. Validate signed durations once when parsing them.
 
 ```python
 # Don't. Every caller must remember the empty case.
@@ -116,36 +114,41 @@ class Booking:
     start: datetime
     duration: Duration
 
-    @property
-    def end(self) -> datetime:
-        return self.start + self.duration
+    def checked_end(self) -> datetime | None:
+        try:
+            return self.start + self.duration
+        except OverflowError:
+            return None
 
 
 winner = pick_winner(("ana", "ben"))
 ```
 
-`NonEmpty` and `Pairs` make illegal lengths impossible to write. `timedelta` is signed, so the duration is branded non-negative once at the boundary; after that, no `start <= end` check is needed anywhere.
+The checker rejects `pick_winner(())`. Validate lengths when converting raw data. A non-negative duration prevents a backwards range, but the end can exceed `datetime.max`. `checked_end` returns `None` in that case.
 
 ## Simplest total type
 
-Keep the loose type while every operation on it is total. Strengthen only where it forces a lie.
+A total function handles every input its signature accepts. Decide what an empty sequence means before choosing the signature.
 
 ```python
 from collections.abc import Sequence
-from decimal import Decimal
 
 type NonEmpty[T] = tuple[T, *tuple[T, ...]]
 
 
-def total(prices: Sequence[Decimal]) -> Decimal:
-    return sum(prices, Decimal(0))
+def total(prices_cents: Sequence[int]) -> int:
+    return sum(prices_cents)
 
 
-def first_price(prices: NonEmpty[Decimal]) -> Decimal:
-    return prices[0]
+def first_price(prices_cents: NonEmpty[int]) -> int:
+    return prices_cents[0]
+
+
+def maybe_first(prices_cents: Sequence[int]) -> int | None:
+    return prices_cents[0] if prices_cents else None
 ```
 
-`total` is fine on an empty list, so it keeps `Sequence`. `first_price` would need a `raise` on empty input, so it takes `NonEmpty`.
+`total([])` returns `0` and `maybe_first([])` returns `None`. The checker rejects `first_price(())`. Changing its parameter to `Sequence[int]` would let `first_price([])` pass checking and raise `IndexError`.
 
 ## `object` over `Any`
 
@@ -165,14 +168,14 @@ def read_name(raw: str) -> str:
         case {"name": str(name)}:
             return name
         case _:
-            raise ValueError(f"payload has no string name: {raw!r}")
+            raise ValueError("payload has no string name")
 ```
 
 `json.loads` returns `Any`; annotate the result as `object` straight away so the checker forces a parse.
 
 ## Schemas before guards
 
-Hand-written `isinstance` checks on a `dict` leave `dict[Unknown, Unknown]` in strict mode and drift from the type. A schema model owns both.
+Use the repo's schema library for nested input. Let the same model validate the data and supply its type.
 
 ```python
 from enum import StrEnum
@@ -198,7 +201,7 @@ order = Order.model_validate_json('{"id": "A1", "status": "paid", "quantity": 2}
 
 `strict=True` stops pydantic coercing `true` to `1` or `"2"` to `2`. Under `strict=True`, `model_validate_json` still parses strings into `StrEnum`, `UUID`, and `datetime` fields, but `model_validate` on a Python dict expects real instances, so validate raw JSON text with `model_validate_json`. Use `extra="ignore"` instead of `"forbid"` on wire formats that gain fields over time. Use whichever library the repo already has. Don't add one for a single flat row; a `match` with mapping patterns is enough there.
 
-## No `cast` or bare ignores
+## No unchecked casts
 
 ```python
 # Don't. cast() checks nothing; a bad payload crashes far from here.
@@ -220,14 +223,14 @@ def parse_order(payload: object) -> Order:
         case {"id": str(order_id), "quantity": int(quantity)} if not isinstance(quantity, bool):
             return Order(order_id=order_id, quantity=quantity)
         case _:
-            raise ValueError(f"not an order: {payload!r}")
+            raise ValueError("invalid order")
 ```
 
-`bool` is a subclass of `int`, so `int(quantity)` alone accepts `true`. An `assert` that only silences the checker is stripped under `python -O`. When a third-party stub is wrong, use your checker's coded ignore with the reason: `# pyright: ignore[reportUnknownVariableType]` or `# type: ignore[no-untyped-call]`, followed by why. Python has no `satisfies`: annotate the variable with the target type instead of casting, and accept that literals widen to the annotation.
+`int(quantity)` also matches `True`. Exclude booleans explicitly here. An annotation can check a typed expression, but neither an annotation nor a `cast` validates `Any`. For an incorrect stub, use a specific diagnostic such as `# type: ignore[no-untyped-call]` with the reason.
 
-## Narrowing hierarchy
+## Narrowing
 
-Prefer the strongest narrowing the data allows: `match` > `isinstance` / `is None` > `TypeIs` > `cast`. Handle `None` once and pass the narrowed value on.
+Use class patterns for variants and direct checks for simple conditions. Handle `None` once and pass the narrowed value on.
 
 ```python
 import re
@@ -260,7 +263,7 @@ def is_text_pair(pair: tuple[str, str] | tuple[int, int]) -> TypeIs[tuple[str, s
 ```
 
 ```python
-from typing import TypeIs
+from typing import TypeGuard, TypeIs
 
 
 def is_text_pair(pair: tuple[str, str] | tuple[int, int]) -> TypeIs[tuple[str, str]]:
@@ -271,9 +274,15 @@ def format_pair(pair: tuple[str, str] | tuple[int, int]) -> str:
     if is_text_pair(pair):
         return f"{pair[0]}={pair[1]}"
     return str(pair[0] + pair[1])
+
+
+def is_json_int(value: object) -> TypeGuard[int]:
+    return isinstance(value, int) and not isinstance(value, bool)
 ```
 
-`TypeIs` narrows both branches: `tuple[str, str]` in the `if`, `tuple[int, int]` in the `else`. `TypeGuard` narrows only the `if`; use it only when the guarded type isn't a subtype of the input. Watch for `str`: it is a `Sequence[str]`, so a guard for "list of strings" must reject a bare `str`.
+For the declared pair union, the first element determines both types. `TypeIs` narrows both branches. An arbitrary pair from JSON needs both elements checked.
+
+`is_json_int(True)` returns `False` even though `bool` subclasses `int`. With `TypeIs[int]`, a checker could treat a rejected `int | str` as a string and allow `.upper()` on `True`. `TypeGuard` leaves the negative branch unchanged. It also supports narrowing `list[object]` to `list[str]` when the predicate checks every element.
 
 ## Exhaustiveness
 
@@ -340,7 +349,7 @@ def run(settings: Settings) -> list[Path]:
     return sorted(settings.input_dir.iterdir())[: settings.limit]
 ```
 
-`argparse.Namespace` attributes are `Any`, so a typo like `namespace.inptu_dir` type-checks. Reading it as `Mapping[str, object]` forces a real narrow. Don't type raw input as `dict[str, object]`: `dict` is invariant, so it rejects a caller's `dict[str, str]`. `run` doesn't re-check the directory or the limit; `Settings` already guarantees both.
+`argparse.Namespace` attributes are `Any`. Reading them as `Mapping[str, object]` forces a check before use and accepts narrower mappings such as `dict[str, str]`. The directory can still disappear after parsing. Handle file errors at the I/O boundary.
 
 ## Schema-derived types
 
@@ -445,7 +454,7 @@ transfer(source=parse_account_id("acct-1"), target=parse_account_id("acct-2"), a
 
 ## Closed sets
 
-A `StrEnum` lists its values once and parses from text. A `Literal` needs a second tuple to parse, and the two drift.
+A `StrEnum` lists the accepted spellings once and parses text directly. A `Literal` works well when a schema already handles parsing.
 
 ```python
 from enum import StrEnum
@@ -541,11 +550,14 @@ def import_rows(path: Path) -> int:
     imported = 0
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         if "," not in line:
-            logger.warning("skipped row %d of %s: no delimiter", number, path.name)
+            logger.warning(
+                "skipped row without delimiter",
+                extra={"source_file": path.name, "row_number": number},
+            )
             continue
         imported += 1
-    logger.info("imported %d rows from %s", imported, path.name)
+    logger.info("imported rows", extra={"source_file": path.name, "imported": imported})
     return imported
 ```
 
-Use `%`-style arguments, so the message is formatted only when emitted. Log ids and file names, not tokens, passwords, or personal data. Configure handlers once in the application entry point.
+`extra` adds named fields to the `LogRecord`. Configure the formatter at the application entry point to emit them. Avoid reserved record names and include file names only when safe to log.

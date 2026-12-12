@@ -5,27 +5,27 @@ description: Rust best practices. Use when reading or editing any .rs file.
 
 # Rust best practices
 
-Apply the [type-system-discipline](../principles/type-system-discipline.md) principle first. Assumes Rust 2024 edition; when the crate's `Cargo.toml` sets an older `edition` or `rust-version`, use only the features it allows.
+Apply [type-system-discipline](../principles/type-system-discipline.md) first. Use the simplest type that rules out a real mistake. Follow the crate's edition and minimum Rust version. Examples use Rust 2024.
 
 | Rule | Summary |
 |------|---------|
-| Enums over flag bags | Model exclusive states as `enum` variants with attached data so impossible states can't be represented. No structs combining booleans with `Option` fields. |
-| Newtypes with private fields | Wrap distinct `String`, `Uuid`, or integer domain values in tuple structs (`struct AgentId(String);`) with a private inner field and one fallible constructor (`TryFrom` or `parse`) at the boundary. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `NonZero*` for positive counts, `NonEmpty<T>` (`head: T, tail: Vec<T>`) for non-empty lists, `[T; 2]` for pairs, `start` plus `Duration` for a range. |
-| Simplest total type | Keep `&[T]` while every operation on it stays total. Strengthen to `NonEmpty<T>` or return `Option<T>` only where the loose type forces `slice[0]`, `.unwrap()`, or an unreachable panic. |
-| No `.unwrap()` or panicking access | Propagate failures with `?`, read slices with `.get()`, and guard arithmetic with `checked_*` or `saturating_*` in production code. Reserve `.expect("invariant: ...")` for invariants just proven locally; `.unwrap()` is fine in tests. |
-| No silent `as` numeric casts | `as` between numbers truncates or wraps without error. Use `From`/`Into` for lossless widening and `TryFrom`/`TryInto` for fallible narrowing. |
-| No wildcard masks on internal enums | Match every variant of a local `enum` by name instead of `_ =>` so adding a variant fails to compile. Reserve `_ =>` for `#[non_exhaustive]` foreign enums. |
-| Boundary parsing with `serde` | Parse JSON, config, CLI args, env, and wire payloads into named domain types at the boundary. `serde_json::Value` stops at that parse. Use `#[serde(try_from = "...")]` for invariants, `#[serde(deny_unknown_fields)]` for local config, and default ignore-unknown for wire formats. See the [boundary-discipline](../principles/boundary-discipline.md) principle. |
+| Enums over flag bags | Give mutually exclusive states their own `enum` variants and payloads. Keep independent options as struct fields when every combination is valid. |
+| Newtypes with private fields | Use distinct types for easily confused IDs. If a value needs validation, keep its field private and route construction through `TryFrom` or a parser, including deserialization. |
+| Constructive modeling | Use unsigned nonzero types such as `NonZeroU32` for positive counts, `[T; 2]` for pairs and `start` plus `Duration` for ranges. Use `checked_add` when the end can overflow. |
+| Simplest total type | Keep `&[T]` if empty input works. Use `.first()` and return `Option<&T>` when absence is normal. Require a head and a tail when the caller must supply at least one element. |
+| Panics and overflow | Use `?` for failures and `.get()` for uncertain indices. Use `checked_*` when overflow is an error. Saturate only when the domain calls for a cap. Reserve `expect` for proven invariants and `unwrap` for tests. |
+| Numeric conversions | Prefer `From` for lossless conversions and `TryFrom` for fallible ones where available. Before a lossy `as`, decide which values to reject, round or clamp. Check finiteness and bounds for float-to-integer conversions. |
+| Exhaustiveness | Match variants by name when each needs a decision. Use a fallback for foreign `#[non_exhaustive]` enums or when future variants should deliberately share the same behavior. |
+| Boundary parsing | Parse JSON, config, CLI args and environment values into domain types. Keep `serde_json::Value` at the boundary. With Serde, use `#[serde(try_from = "...")]` for invariants. Reject unknown config keys when typos matter and allow compatible wire extensions. See [boundary-discipline](../principles/boundary-discipline.md). |
 | Schema-derived types | When a `.proto`, OpenAPI spec, SQL schema, or shared DTO crate already owns a shape, accept it or convert from it (`From`/`TryFrom`) instead of hand-maintaining a parallel struct that drifts. |
-| Typed errors | Library crates return an error enum callers can match, using `thiserror` only if the crate already does. Keep `anyhow`/`eyre` in binaries and tests. Never return `Result<T, String>`; discard an error with `let _ =` only on purpose, with a comment. |
-| Borrow in signatures | Take `&str`, `&[T]`, or `&T` when a function only reads its argument, so callers don't clone to call it. Before adding `.clone()` to satisfy the borrow checker, check whether a borrow or reordering statements resolves it. |
-| Structs for same-type args | Rust has no keyword arguments; group parameters that share a type or aren't obvious from position into a named input struct or distinct newtypes. Skip on hot paths. |
-| Closed sets over booleans | A status, mode, or kind is an `enum` (with `FromStr` or `serde` when parsed from text), never a bare `String` or a `bool` flag in a public signature. |
-| `Path` for files | Accept `impl AsRef<Path>` at public boundaries and convert once to `&Path` or `PathBuf`. Internal functions take `&Path` or `PathBuf`, never `String`. |
+| Typed errors | Return a concrete error type. Use an enum when callers need to distinguish failures. Preserve causes with `#[source]` or `Error::source`. Keep `anyhow` and `eyre` for application code and tests. |
+| Borrow in signatures | Prefer `&str`, `&[T]` or `&T` for read-only access. Pass small `Copy` values by value and take ownership when storing or consuming data. Try a shorter borrow before cloning. |
+| Same-type arguments | When callers could swap arguments, use a struct with named fields or distinct newtypes. Keep positional arguments when their roles are clear. |
+| Closed sets | Use an `enum` for a fixed set of modes or statuses. Parse text with `FromStr` or Serde. Keep a `bool` for an independent yes/no property. |
+| `Path` for files | Borrow `&Path` for reads and use `PathBuf` for owned paths. Accept `impl AsRef<Path>` when callers benefit from passing different path types. |
 | Isolated `unsafe` | Avoid `unsafe` unless FFI or a measured hot path requires it. Isolate each block in a small safe wrapper with a `// SAFETY:` comment stating the exact invariant upheld. |
 | Edition and clippy | Prefer `let ... else`, inline format args (`format!("{x}")`), and iterators over index loops. Keep `cargo clippy` clean; scope unavoidable suppressions to the item with `#[expect(clippy::..., reason = "...")]`. |
-| Real tests | Don't mock what you can run. Put unit tests in `#[cfg(test)]` and integration tests in `tests/` with real temp directories. Don't add mock traits only to skip pure logic or local disk I/O; fake only network, clocks, paid APIs, or hardware. |
-| Structured telemetry | Use the crate's existing logger, or `tracing` (`info!`, `warn!`, `error!` with structured fields and ids) when it has none. No `println!`, `eprintln!`, or `dbg!` in library code; stdout and stderr printing belong to CLI entry points only. |
+| Real tests | Use `#[cfg(test)]` for unit tests and `tests/` for integration tests. Run real parsers and file I/O in temporary directories. Fake only what you can't run locally. |
+| Structured telemetry | Use the crate's existing logger or `tracing` with non-secret fields and ids. Configure subscribers and print CLI output at the entry point. Keep `dbg!` out of shipped code. |
 
-Examples: `references/patterns.md`.
+See [examples](./references/patterns.md). Run the crate's tests and Clippy. For a new variant, check that an omitted case fails to compile. For arithmetic, test the limit and the first value beyond it.

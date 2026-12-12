@@ -1,6 +1,6 @@
 # Rust patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the [type-system-discipline](../../principles/type-system-discipline.md) and [boundary-discipline](../../principles/boundary-discipline.md) principles. Each "Do" block is self-contained and passes `cargo clippy --all-targets -- -D warnings` on Rust 2024 edition as a library crate with `#![allow(dead_code)]`, since most items are private, and with `serde`, `serde_json`, `thiserror`, `tracing`, and `tempfile` available.
+Each recommended block passes `cargo clippy --all-targets -- -D warnings` in a Rust 2024 library with `#![allow(dead_code)]` for unused examples. Dependencies are `serde` with `derive`, `serde_json`, `thiserror`, `tracing` and `tempfile`. See [type-system-discipline](../../principles/type-system-discipline.md) and [boundary-discipline](../../principles/boundary-discipline.md).
 
 ## Enums over flag bags
 
@@ -31,7 +31,7 @@ fn render(state: &DiffState) -> String {
 }
 ```
 
-Each variant carries only the data valid in that state.
+`Ready` always has a diff and `Failed` always has an error. Keep independent options such as `compress: bool` and `destination: Option<PathBuf>` in a struct when all combinations are valid.
 
 ## Newtypes with private fields
 
@@ -79,7 +79,7 @@ fn agent_url(id: &domain::AgentId) -> String {
 }
 ```
 
-Because `AgentId.0` is private, code outside `domain` can't forge `AgentId(raw)` without calling `AgentId::parse`.
+Outside `domain`, `AgentId(raw)` fails to compile. Keep the module small and route other construction paths through `parse`. Deriving `Deserialize` directly on `AgentId` without a validating conversion would bypass the parser.
 
 ## Constructive modeling
 
@@ -131,11 +131,11 @@ impl Booking {
 }
 ```
 
-`NonEmpty<T>` can't be empty, `[T; 2]` is always a pair, `NonZeroU32` can't be zero, and `Duration` is non-negative so `end` can never precede `start`.
+`NonEmpty<T>` always has a head. A pair always has two elements. Use `NonZeroU32` for positive counts because `NonZeroI32::new(-1)` succeeds. `Duration` is non-negative, but the end can exceed the range of `SystemTime`. `checked_add` returns `None` on overflow.
 
 ## Simplest total type
 
-Keep `&[T]` while every operation on it is total. Strengthen only where the loose type forces indexing, `.unwrap()`, or an unreachable panic.
+A total function handles every input its signature accepts. Decide whether an empty slice is valid separately from whether the result fits.
 
 ```rust
 struct NonEmpty<T> {
@@ -143,8 +143,8 @@ struct NonEmpty<T> {
     tail: Vec<T>,
 }
 
-fn total(prices: &[u64]) -> u64 {
-    prices.iter().copied().sum()
+fn total(prices: &[u64]) -> Option<u64> {
+    prices.iter().copied().try_fold(0, u64::checked_add)
 }
 
 fn first_price(prices: &NonEmpty<u64>) -> u64 {
@@ -156,11 +156,11 @@ fn maybe_first(prices: &[u64]) -> Option<u64> {
 }
 ```
 
-`total` returns `0` for an empty slice, so `&[u64]` is total. `first_price` takes `&NonEmpty<u64>`, while `maybe_first` weakens its return type to `Option<u64>`. Both signatures avoid panics.
+`total(&[])` returns `Some(0)`. `total(&[u64::MAX, 1])` returns `None` in both debug and release builds. Saturation would silently cap the price. `first_price` requires a head, while `maybe_first` accepts an empty slice and returns `None`.
 
-## No `.unwrap()` or panicking access
+## Panics and overflow
 
-Every `.unwrap()`, unchecked `[i]`, or unchecked integer overflow in library code is a crash waiting for bad input.
+Use `Option` for ordinary absence. Use `Result` when callers need to distinguish missing input, invalid text and overflow.
 
 ```rust
 // Don't. Panics on empty input, bad text, or overflow.
@@ -189,9 +189,9 @@ fn next_port(args: &[String]) -> Result<u16, PortError> {
 
 Reserve `.expect("invariant: ...")` for cases proven impossible by the lines immediately above. In `#[cfg(test)]` code, `.unwrap()` and `.expect()` are fine because a panic fails the test at the exact line.
 
-## No silent `as` numeric casts
+## Numeric conversions
 
-`as` between numeric types truncates, wraps, or loses sign with no error.
+A narrowing `as` can silently change a value. Choose how to handle out-of-range or fractional input before converting.
 
 ```rust
 // Don't. Silently wraps 70_000 to 4_464.
@@ -210,11 +210,18 @@ fn widen_count(count: u16) -> u64 {
 fn record_count(items: &[String]) -> Result<u16, TryFromIntError> {
     u16::try_from(items.len())
 }
+
+fn exact_count(value: f64) -> Option<u32> {
+    if !(0.0..=f64::from(u32::MAX)).contains(&value) || value.fract() != 0.0 {
+        return None;
+    }
+    Some(value as u32)
+}
 ```
 
-Use `From`/`Into` when the conversion can't lose information, and `TryFrom`/`TryInto` when it can.
+`u32` has no `TryFrom<f64>` implementation. `exact_count` rejects non-finite values and out-of-range values with the range check, then rejects fractions. The remaining values fit exactly. Use a different rounding policy only when the domain calls for it.
 
-## No wildcard masks on internal enums
+## Exhaustiveness
 
 A `_ =>` arm hides newly added enum variants from the compiler.
 
@@ -245,9 +252,9 @@ fn label(status: Status) -> &'static str {
 }
 ```
 
-Add `Status::Refunded` and the compiler flags every `match` that needs updating. Reserve `_ =>` for `#[non_exhaustive]` enums from external crates.
+Add `Status::Refunded` and the compiler flags `label`. A fallback is appropriate when the same behavior should apply to future variants. Foreign `#[non_exhaustive]` enums require one.
 
-## Boundary parsing with `serde`
+## Boundary parsing
 
 Parse raw JSON, config, or wire payloads once at the boundary into domain types. `serde_json::Value` stops at that boundary.
 
@@ -290,7 +297,7 @@ fn parse_config(json: &str) -> Result<ServerConfig, serde_json::Error> {
 }
 ```
 
-Use `#[serde(deny_unknown_fields)]` on local config files so typos fail fast. Omit it on wire formats (RPC, REST, webhooks) so forward-compatible fields don't break older clients.
+Reject unknown keys in closed config formats to catch typos. Allow extra fields in extensible wire formats. Here `try_from` ensures that `serde_json::from_str` validates the host and port.
 
 ## Schema-derived types
 
@@ -374,7 +381,7 @@ Convert wire types at the boundary with `TryFrom`. Use a small trait such as `Ha
 
 ## Typed errors
 
-Library functions return typed error enums so callers can match on specific failures. Binaries and tests can use `anyhow` or `eyre` to attach context and display errors.
+Reuse a concrete error such as `io::Error` for a single failure source. Use an enum when callers handle failures differently. Applications and tests can use `anyhow` or `eyre` to add context.
 
 ```rust
 // Don't. Callers can only match by parsing error strings, and errors get dropped.
@@ -413,7 +420,7 @@ pub fn load_port(path: &Path) -> Result<u16, ConfigError> {
 }
 ```
 
-Discard an error with `let _ = fallible_call();` only on purpose, with a comment saying why. When the crate doesn't already use `thiserror`, implement `std::fmt::Display` and `std::error::Error` by hand instead of adding it.
+Preserve the original error when it explains the failure. Use the crate's existing error library or implement `Display` and `Error` directly.
 
 ## Borrow in signatures
 
@@ -438,7 +445,7 @@ fn joined_tags(tags: &[String]) -> String {
 
 When a borrow error shows up, check whether the function only needs a borrow or whether reordering statements ends the previous borrow before reaching for `.clone()`.
 
-## Structs for same-type args
+## Same-type arguments
 
 Rust has no keyword arguments. When positional parameters share a type, callers can swap them and still compile.
 
@@ -476,7 +483,7 @@ struct Transfer {
     amount_cents: u64,
 }
 
-fn execute_transfer(transfer: Transfer) -> String {
+fn execute_transfer(transfer: &Transfer) -> String {
     format!(
         "transfer {} from {} to {}",
         transfer.amount_cents,
@@ -486,11 +493,11 @@ fn execute_transfer(transfer: Transfer) -> String {
 }
 ```
 
-Callers write `Transfer { source, target, amount_cents }`, so argument order is self-documenting. Skip wrapper structs on hot paths where the layout or call overhead matters.
+Callers name the fields in `Transfer { source, target, amount_cents }`. This makes the roles visible. It still allows `source: target` because both fields hold `AccountId`. Use distinct types if the compiler must reject that swap.
 
-## Closed sets over booleans
+## Closed sets
 
-Replace mode strings and boolean flags in public signatures with an enum.
+Use a named mode when a boolean at the call site hides what the caller selected.
 
 ```rust
 // Don't. Call sites read compress(&bytes, true) with no clue what true means.
@@ -535,7 +542,7 @@ Call sites read `compress(&bytes, Mode::Fast)`, and `FromStr` keeps text parsing
 
 ## `Path` for files
 
-Accept `impl AsRef<Path>` at public boundaries, convert once, and pass `&Path` internally.
+Accept `impl AsRef<Path>` when callers use different path types. Convert once and borrow `&Path` internally.
 
 ```rust
 use std::io;
