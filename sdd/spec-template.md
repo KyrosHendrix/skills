@@ -2,51 +2,46 @@
 
 STATUS: READY
 
-> **Status rule:** Whoever implements this spec must update the STATUS line above.
-> Set `IN-PROGRESS` when work starts. Set `DONE` only when every row in
-> Verification is `PASS`. The only valid values are READY, IN-PROGRESS, and DONE.
->
-> Implement with the let-him-cook skill (Feature recipe).
+> Implementer: Use the let-him-cook Feature recipe. Set STATUS to IN-PROGRESS
+> when work starts. Run each Check and record PASS, FAIL or BLOCKED with the
+> observed result or blocker. Set DONE only when every requirement has exactly
+> one verification row with a current PASS and supporting evidence.
+> If the spec changes, clear affected results and evidence. Reopen DONE as
+> READY when any requirement needs verification.
 
 ## Problem
 
-<One paragraph: who has the problem, what it is, and why it matters now.>
+<Who has the problem, what happens today and why it matters.>
 
 ## Goals
 
-- <Measurable outcome>
+- <Observable outcome>
 
 ## Non-goals
 
-- <What a reader might assume is in scope but isn't>
+- <Likely misunderstanding or "None">
 
 ## User stories
 
-### P1: <title>
+### P1: <Title>
 
 As a <user>, I want <capability> so that <benefit>.
 
-- Given <state>, when <action>, then <outcome>.
-
-### P2: <title>
-
-As a <user>, I want <capability> so that <benefit>.
-
-- Given <state>, when <action>, then <outcome>.
+- Given <starting state>, when <action>, then <observable outcome> (R1).
+- Given <relevant failure condition>, when <action>, then <error and resulting state> (R2).
 
 ## Requirements
 
-- R1: WHEN <event> THE SYSTEM SHALL <response>. Check: <test or command that observes it>
-- R2: IF <condition> THEN THE SYSTEM SHALL <response>. Check: <...>
-- R3: <Non-functional target with a number>. Check: <...>
+- R1: WHEN <event> THE SYSTEM SHALL <response>. Check: <setup, action and expected result>.
+- R2: IF <condition> THEN THE SYSTEM SHALL <response>. Check: <trigger the failure and inspect the result>.
 
 ## Constraints
 
-- <Tech, compatibility, security, or deadline limits>
+- <Existing contract or limit the feature must respect>
 
 ## Resolved
 
-- <Question> → <Answer, and why>
+- <Decision and why>
 
 ## Verification
 
@@ -54,4 +49,3 @@ As a <user>, I want <capability> so that <benefit>.
 | --- | --- | --- |
 | R1 | | |
 | R2 | | |
-| R3 | | |

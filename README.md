@@ -68,7 +68,7 @@ You don't need to remember the other skills. Call one by its slash command, like
 | Skill | What it does |
 | --- | --- |
 | [sharpen](sharpen/SKILL.md) | Makes a task deeper, not bigger, and rewrites the prompt. |
-| [sdd](sdd/SKILL.md) | Writes a spec with testable requirements to `docs/specs/` before any code, then stops. |
+| [sdd](sdd/SKILL.md) | Writes or revises one spec with testable requirements before any code, then stops. |
 | [grill-me](grill-me/SKILL.md) | Interviews you in rounds with multiple-choice options and recommendations until every decision is settled. |
 | [domain-modeling](domain-modeling/SKILL.md) | Keeps the project's terms in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. |
 
