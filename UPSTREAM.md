@@ -45,8 +45,8 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | (none) | `sdd/` | Local skill, not tracked from pstack. Writes or revises one spec with testable requirements, then stops. |
 | (none) | `python-best-practices/`, `rust-best-practices/` | Local skills, not tracked from pstack. They follow the rules of `typescript-best-practices`, with their own examples. |
 | (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in, `(a)`/`(b)` multiple-choice format, and fact-finding run inline. |
-| (none) | `domain-modeling/` | Local skill, not tracked from pstack. Matt Pocock's `domain-modeling`, as published. It writes `GLOSSARY.md` and ADRs, and the skills in Local tweaks read the glossary. |
-| (none) | `wait-what/` | Local skill, not tracked from pstack. Matt Pocock's `wait-what`, as published. Replaces `bro`. |
+| (none) | `domain-modeling/` | Local skill, not tracked from pstack. Condensed from Matt Pocock's `domain-modeling`. It writes `GLOSSARY.md` and ADRs, and the skills in Local tweaks read the glossary. |
+| (none) | `wait-what/` | Local skill, not tracked from pstack. Condensed from Matt Pocock's `wait-what`. Replaces `bro`. |
 | `disable-model-invocation` and other extra frontmatter | Removed. `SKILL.md` frontmatter holds only `name` and `description`, and `openai.yaml` sets `allow_implicit_invocation: true` | Some harnesses fail to run a flagged skill. Remove the extra keys again when merging upstream edits. |
 
 Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://github.com/mattpocock)'s `pr` and [Theo](https://github.com/t3dotgg)'s `file-pr`), `let-him-cook`, `sdd`, `grill-me`, `domain-modeling`, `wait-what`, `python-best-practices`, and `rust-best-practices`. The pstack sections here don't cover them. [Matt Pocock's skills](#matt-pococks-skills) tracks `pr`, `grill-me`, `domain-modeling`, and `wait-what`.
@@ -56,13 +56,16 @@ Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://g
 One line per skill changed beyond the rules above, newest first.
 
 - `explain-the-number`: restored from the dropped principles, linked from `let-him-cook`'s Triggers and Principles and `no-prose` Step 3. Replaces the `benchmark-checklist` link with an inline line.
-- `how`: reads `GLOSSARY.md` first when it exists and uses its terms.
-- `interrogate`: uses `GLOSSARY.md` terms in the intent and findings when the file exists, and inlines worktree dispatch and verification without `arena`.
-- `no-comments`: drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
-- `no-prose`: runs Steps 1, 2, and 4 inline and puts the blinded ablation (Step 3) behind **Dispatch**. Inlines the `encode-lessons-in-structure` principle, drops the `poteto-mode` eval playbook link, and grades with a separate judge subagent instead of a model from another vendor.
-- `sharpen`: uses `GLOSSARY.md` terms in the rewritten prompt when the file exists.
-- `tdd`: names the regression test with `GLOSSARY.md` terms when the file exists. Adds Matt Pocock's mock drift guardrail from `5bcbaba`.
-- `why`: uses `GLOSSARY.md` terms when the file exists.
+- `how`: combines the read-only brief and explanation, reads `GLOSSARY.md` first when present and uses its terms.
+- `in-your-own-words`: states the task once in the body.
+- `typescript-best-practices`: replaces the rule table with a checklist linked to the existing examples.
+- `unslop`: shortens each rule while preserving its ID and numbering gaps.
+- `interrogate`: combines the attack brief and evidence rules, uses `GLOSSARY.md` terms and inlines worktree dispatch and verification without `arena`.
+- `no-comments`: condenses the review into six steps, drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
+- `no-prose`: shortens the four steps, runs Steps 1, 2, and 4 inline and puts the blinded ablation (Step 3) behind **Dispatch**. Inlines the `encode-lessons-in-structure` principle, drops the `poteto-mode` eval playbook link, and grades with a separate judge subagent instead of a model from another vendor.
+- `sharpen`: groups the four expert questions into one prompt and uses `GLOSSARY.md` terms when present.
+- `tdd`: folds guardrails into the test sequence and names the regression test with `GLOSSARY.md` terms when the file exists. Adds Matt Pocock's mock drift guardrail from `5bcbaba`.
+- `why`: compresses the historical research brief and uses `GLOSSARY.md` terms when present.
 
 ## Checking for an upstream update
 
@@ -106,10 +109,10 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 
 | Ours | His source | What we changed |
 | --- | --- | --- |
-| `pr` | `skills/engineering/pr/` | Adds a Title section with the title rules from [Theo](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr), and the description says "title or body". |
-| `grill-me` | `skills/productivity/grill-me/` and `skills/productivity/grilling/` | `grill-me` is his one-line stub, so `grilling`'s body sits in our `SKILL.md`. Formats each question with `(a)`/`(b)` multiple-choice options and an explicit recommendation. Facts get looked up inline, with the sub-agent behind a **Dispatch** note. Adds the `GLOSSARY.md` line. |
-| `domain-modeling` | `skills/engineering/domain-modeling/` | None. Files are LF. |
-| `wait-what` | `skills/productivity/wait-what/` | None beyond the frontmatter rule. Files are LF. |
+| `pr` | `skills/engineering/pr/` | Keeps one diff example and the body template. Adds title rules from [Theo](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr). |
+| `grill-me` | `skills/productivity/grill-me/` and `skills/productivity/grilling/` | `grill-me` is his one-line stub, so our `SKILL.md` condenses `grilling` into one round with an example. Formats each question with `(a)`/`(b)` multiple-choice options and an explicit recommendation. Facts get looked up inline, with the sub-agent behind a **Dispatch** note. Adds the `GLOSSARY.md` line. |
+| `domain-modeling` | `skills/engineering/domain-modeling/` | Replaces directory trees with placement rules and shortens the term and ADR guidance. |
+| `wait-what` | `skills/productivity/wait-what/` | Condenses the request into direct instructions for context, language and glossary selection. |
 
 To check for an update:
 
