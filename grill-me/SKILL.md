@@ -1,41 +1,25 @@
 ---
 name: grill-me
-description: "Interview the user relentlessly to sharpen a plan, decision, or idea until you reach a shared understanding. Use for /grill-me."
+description: "Use /grill-me to interview the user until you agree on a plan, decision or idea."
 ---
 
 # Grill me
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Map decisions and their prerequisites. Use `GLOSSARY.md` terms where available.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+1. Collect every open question whose prerequisites are settled. Defer anything that depends on another answer this round.
+2. Look up facts yourself before asking. Leave decisions to the user.
+3. Ask all ready questions together. Number each, give lettered options and recommend one with a reason:
 
-Format a round like so:
+   **Q1. Expiry.** When should the link expire?
 
-```
-❓ **Q1** - **<question title>**: <question body>
+   - (a) After one use
+   - (b) After 24 hours
 
-- (a) <option A>
-- (b) <option B>
-- (c) <option C>
+   **Recommended: (a).** A forwarded link cannot be reused.
 
-➡️ **Recommended: (a)** — <brief reason>
+4. Wait. Treat "yes" as accepting the recommendation. Record settled terms via [domain-modeling](../domain-modeling/SKILL.md). Recompute dependencies and repeat.
 
----
+Check every branch for missing facts or assumptions. Do not act until the user confirms shared understanding.
 
-❓ **Q2** - **<question title>**: <question body>
-
-- (a) <option A>
-- (b) <option B>
-
-➡️ **Recommended: (a)** — <brief reason>
-```
-
-Give multiple-choice options `(a)`, `(b)`, ... for every question, pick one as recommended, and let `"yes"` accept your recommended answer.
-
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), look it up yourself before you ask that round; don't ask the user for anything you could look up. **Dispatch** (only when the user asks): send a sub-agent with a fresh context window to find the fact. The _decisions_ are the user's: put each to them and wait.
-
-If the project has a `GLOSSARY.md`, use its terms. When a round settles what a term means, update the glossary per [domain-modeling](../domain-modeling/SKILL.md).
-
-The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+**Dispatch** (only when the user asks): assign fact lookup to a fresh subagent.

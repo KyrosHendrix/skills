@@ -1,26 +1,12 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+description: "Explain architecture, runtime flow, ownership or where code belongs. Use for walkthroughs and layering questions."
 ---
 
 # How
 
-This skill runs inline, so you do every step yourself. Spawn subagents only when the user asks for it, per the Delegation section of [HARNESSES.md](../HARNESSES.md), which also maps tool and path terms.
+Work inline and read-only per [HARNESSES.md](../HARNESSES.md). State your interpretation of ambiguous scope and proceed.
 
-Explore the codebase to answer "how does X work?" questions. Edit nothing.
+Read `GLOSSARY.md` first if present. Use its terms. Trace the code and explain it in one pass for a senior engineer new to this area. Show how the pieces fit, who owns each decision and where to start working. For motivation see [why](../why/SKILL.md).
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
-
-## 1. Explain
-
-If the project has a `GLOSSARY.md`, read it first and use its terms in the explanation.
-
-Explore and explain in one pass, to this brief:
-
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
-
-**Dispatch** (only when the user asks): spawn one read-only subagent on the judgment model with the user's question and that brief.
-
-## 2. Present
-
-Present the explanation. When a subagent wrote it, light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+**Dispatch** (only when the user asks): send the question and brief above to one read-only judgment subagent. Present its explanation with only light edits for clarity or context.

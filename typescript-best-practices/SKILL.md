@@ -1,29 +1,18 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: "Apply when reading or editing .ts or .tsx files."
 ---
 
-# TypeScript best practices
+# TypeScript
 
-Apply the [type-system-discipline](../principles/type-system-discipline.md) principle first.
+Start with [type discipline](../principles/type-system-discipline.md).
 
-| Rule | Summary |
-|------|---------|
-| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
-| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at the boundary. A brand comes from a verifying type guard (`input is AgentId`), never from `as`. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. Not a runtime guard, not a wish for refinement types. |
-| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
-| `unknown` over `any` | External data is `unknown`. |
-| Schemas before guards | Before hand-writing a property-by-property type guard, use the repository's runtime schema library and infer the type from the schema, such as `z.infer`. |
-| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
-| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
-| Type guards | Must verify the claim. A lying guard is worse than `as` because the bug hides behind a name that says it's safe. Name them `isX` or `hasX`. |
-| Exhaustiveness | Inline `const _exhaustive: never = x;` in default arms so the compiler errors when a new variant is added. |
-| `satisfies` over `as` | Validates the value without widening literal types. |
-| Boundary validation | Parse where data crosses in, into a named domain type. `Record<string, unknown>` (however spelled) stops at that parse. Trust types inside. See the [boundary-discipline](../principles/boundary-discipline.md) principle. |
-| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
-| Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
-| Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
-| Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |
+- Use `kind` unions, not optional fields. Check default arms with `const exhaustive: never = x;`.
+- Keep `T[]` unless operations need assertions or impossible throws. Model required heads with `[T, ...T[]]`, pairs with `[T, T][]` and ranges with start plus duration.
+- [Parse](../principles/boundary-discipline.md) external `unknown` into named types once. Prefer existing schemas and inferred types. Keep `Record<string, unknown>` at entry. Trust parsed values internally.
+- Distinguish IDs with brands such as `& { readonly __brand: "AgentId" }`. Issue brands only through guards that verify the claim, never casts. Narrow by discriminant, `in`, `typeof` or `instanceof` before accurate `isX` or `hasX` guards. Use `satisfies` to check values without losing literal types. Cast only after validation.
+- Derive types via `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited` or `typeof`. Use object arguments except on hot paths.
+- Run real framework tests with leak and disposal checks. Mock only unavailable dependencies. Verify UI in a running build.
+- Log structured diagnostics with IDs. Never ship `console.log`.
 
-Examples: `references/patterns.md`.
+See [examples](./references/patterns.md).
