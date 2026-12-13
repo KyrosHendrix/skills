@@ -1,38 +1,47 @@
 ---
 name: sdd
-description: "Spec-driven development: write one spec file with testable requirements to docs/specs/ before any code, then stop. Use for /sdd or 'write a spec for X'."
+description: "Spec-driven development: write or revise one feature spec with testable requirements, then stop before implementation. Use for /sdd, 'write a spec for X', or 'update the spec for X'."
 ---
 
 # SDD
 
-Write one spec file for a feature, then stop. Don't write code, and don't commit. The spec ships with the code under the user's normal git rules.
+Write exactly one spec, then stop. Don't edit code, tests, the glossary or other docs. Don't commit. For a one-line fix or throwaway work, explain why a spec isn't worth it and stop.
 
-For a one-line fix or throwaway work, say a spec isn't worth it and stop.
+## Before writing
 
-## Steps
+1. [Restate the goal](../in-your-own-words/SKILL.md) in one or two lines. Identify who needs what outcome. Don't wait for confirmation.
+2. Look for an existing spec by feature, not just filename. Read any match and [trace current behavior](../how/SKILL.md) through available code, tests and public contracts. Distinguish what must stay compatible from what the user wants to change. Use the project's glossary for entities and states. Define new terms in the spec.
+3. Work through one success and the most costly plausible failure. Where relevant, try invalid or boundary inputs, denied access, retries, simultaneous actions and partial failure. For each relevant case, specify what the caller sees and what changes or must stay unchanged. Don't add unrelated features.
+4. Resolve questions from the repo first. If two plausible answers change scope, observable behavior or what counts as a pass, ask the user the blocking question, recommend an answer and wait. Repeat until settled. Don't ask about implementation choices or invent product decisions, limits or performance targets. Record consequential answers under Resolved.
 
-1. Restate the goal in one or two lines, per [in-your-own-words](../in-your-own-words/SKILL.md). Don't wait for confirmation.
-2. If the feature touches existing code, trace that code per [how](../how/SKILL.md) so Constraints and Requirements match what is really there.
-3. List what you would otherwise have to guess. Ask the user up to 3 questions and wait for the answers. Write the answers under Resolved. If more than 3 things are unclear, the request is too vague for a spec: say so and ask the user to narrow it.
-4. Find the spec folder. Use the repo's existing spec or design-doc folder if it has one (`specs/`, `docs/specs/`, `docs/rfcs/`, `.kiro/specs/`). Otherwise use `docs/specs/`, and create it only when you write the file.
-5. Pick a slug: lowercase kebab-case, 2 to 5 words, naming the thing being built (`password-reset`, not `implement-reset-flow`). No filler such as `spec-`, `feature-`, or `new-`.
-6. If a file matching `*-<slug>.md` exists for the same feature, update it in place and keep its name. Otherwise create `YYYY-MM-DD-<slug>.md`, with today's local date. A different feature that collides with an existing name gets a more specific slug, never a `-2` suffix.
-7. Fill [spec-template.md](spec-template.md). Delete the placeholder text of any section that doesn't apply, but keep Non-goals: write "None" if there are none.
-8. Reply with the spec path, one line per requirement ID, and anything you deliberately left out.
+## Draft the spec
 
-## Writing rules
+Use [spec-template.md](spec-template.md). Keep it short. Remove unused sections and all placeholders. Always keep Non-goals, with likely misunderstandings or "None".
 
-- Describe what the system does, never how. No file names, functions, libraries, or schemas in Requirements or User stories. Those belong in the implementer's plan.
-- Name the entities and states the feature deals with before writing requirements, per [model-the-domain](../principles/model-the-domain.md). Use those names consistently. If the project has a `GLOSSARY.md`, use its terms, and add each new one through [domain-modeling](../domain-modeling/SKILL.md).
-- Write each requirement in one EARS pattern: `WHEN <event> THE SYSTEM SHALL <response>`, `IF <condition> THEN THE SYSTEM SHALL <response>`, or `WHILE <state> THE SYSTEM SHALL <response>`. Use a plain `THE SYSTEM SHALL` for a requirement that always holds.
-- Give every requirement a `Check:` that observes behavior from outside, per [test-behavior-not-implementation](../principles/test-behavior-not-implementation.md). A requirement you can't check is a wish: rewrite it or cut it.
-- Put a number on every non-functional requirement: "p99 under 400 ms", not "fast".
-- Rank user stories P1, P2, P3. P1 alone must be a working, testable slice.
-- List as non-goals what a reader might wrongly assume is in scope.
-- Keep it short enough to read in a few minutes.
+- Rank stories P1, P2 or P3. P1 must work and be testable on its own. Give each story concrete Given/When/Then scenarios. End each scenario with the requirement IDs it exercises.
+- Give each requirement a stable ID and one observable obligation. Use `WHEN <event> THE SYSTEM SHALL <response>`, `IF <condition> THEN THE SYSTEM SHALL <response>`, `WHILE <state> THE SYSTEM SHALL <response>`, or unconditional `THE SYSTEM SHALL <response>`. Make overlapping conditions agree or state which takes precedence.
+- Specify filenames, fields, schemas or error codes when callers depend on them. Leave private functions, storage and library choices out. For measured targets, state the threshold, workload and measurement conditions.
+- Give each requirement a [behavioral check](../principles/test-behavior-not-implementation.md). Include the starting state, action and expected observation. A manual check is fine. A command alone isn't enough. Ask what wrong implementation would still pass, then tighten the check.
 
-## Status
+Example: Checking only that a retry succeeds misses duplicate invites.
 
-Every spec starts at `STATUS: READY`. The only valid values are `READY`, `IN-PROGRESS`, and `DONE`. The template carries the rule so the implementer updates it: `IN-PROGRESS` when work starts, `DONE` only when every row in Verification is `PASS`.
+- Given one pending invite, when the owner retries it, then only the original invite remains pending (R1).
+- R1: WHEN the owner retries a pending invite THE SYSTEM SHALL leave the list of pending invite IDs unchanged. Check: Start with pending invite A alone, retry it twice, then list pending IDs. Expect exactly `['A']`.
 
-When you update an existing spec, keep its status unless the user asks you to change it. Never set `DONE` while any Verification row is empty or not `PASS`.
+## Revise without losing evidence
+
+Update the existing spec in place. Preserve unrelated content and stable IDs. Allocate fresh IDs for new obligations. Remove retired IDs from scenarios, Requirements and Verification. Never renumber the survivors.
+
+Compare the old and new acceptance conditions, including changes in scenarios, constraints and checks. Clear both Result and Evidence for new or affected requirements, including those that depend on a change. Keep evidence only if it still proves the current requirement. If unsure, clear it.
+
+New specs start `READY`. Keep `IN-PROGRESS` during active work. Reopen a `DONE` spec as `READY` if any requirement lacks a current, evidenced `PASS`. Wording-only edits preserve valid results and status. Only the implementer marks work `DONE`.
+
+## Review before saving
+
+- Trace every requested outcome to a scenario and requirement. Check that no requirement contradicts a constraint, a non-goal or another requirement. Merge duplicates. If a product decision is still open, return to the user before writing.
+- Walk P1 and the relevant failure cases as an implementer. Can two implementations pass every check but disagree on a promised outcome? If so, fix the gap.
+- Compare the IDs in scenarios, Requirements and Verification. All three sets must be identical and nonempty. Each ID has exactly one definition, one Check and one verification row. Leave unrun rows blank.
+
+Save only after the review passes. For a new spec, use the repo's spec or design-doc folder, otherwise `docs/specs/`. Name it `YYYY-MM-DD-<slug>.md` using today's local date and 2 to 5 lowercase kebab-case words naming the feature, e.g. `password-reset`. On collision, use a more specific slug, not a numeric suffix.
+
+Reply with the path, one line per requirement ID, deliberate exclusions and any checks that need rerunning. Stop before implementation.
