@@ -109,7 +109,7 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 
 | Ours | His source | What we changed |
 | --- | --- | --- |
-| `pr` | `skills/engineering/pr/` | Keeps one diff example and the body template. Adds title rules from [Theo](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr). |
+| `pr` | `skills/engineering/pr/` | Adds a Title section with the title rules from [Theo](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr), and the description says "title or body". |
 | `grill-me` | `skills/productivity/grill-me/` and `skills/productivity/grilling/` | `grill-me` is his one-line stub, so our `SKILL.md` condenses `grilling` into one round with an example. Formats each question with `(a)`/`(b)` multiple-choice options and an explicit recommendation. Facts get looked up inline, with the sub-agent behind a **Dispatch** note. Adds the `GLOSSARY.md` line. |
 | `domain-modeling` | `skills/engineering/domain-modeling/` | Replaces directory trees with placement rules and shortens the term and ADR guidance. |
 | `wait-what` | `skills/productivity/wait-what/` | Condenses the request into direct instructions for context, language and glossary selection. |
