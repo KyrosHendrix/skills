@@ -1,6 +1,10 @@
 ---
 name: why
-description: "Explain decisions, tradeoffs, regressions, postmortems or thresholds from history."
+description: "Explain why code works this way: design rationale, tradeoffs, regressions, postmortems, or thresholds from history. Use how for runtime behavior."
 ---
 
-Work inline per [HARNESSES.md](../HARNESSES.md). Use `GLOSSARY.md` terms. Trace original and subsequent commits and PR discussions. Seek other sources if needed. Cite authors, label inferences and identify gaps. For runtime flow see [how](../how/SKILL.md).
+# Why
+
+Work inline per [HARNESSES.md](../HARNESSES.md). Use `GLOSSARY.md` terms if present.
+
+Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and check other sources if the trail is thin. Cite what the authors wrote, label your own inferences as inferences, and state what the record does not answer. For runtime behavior, use [how](../how/SKILL.md).
