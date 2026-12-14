@@ -1,30 +1,15 @@
 ---
 name: rust-best-practices
-description: "Apply when reading or editing .rs files."
+description: "Rust best practices. Apply when reading or editing any .rs file."
 ---
 
-# Rust
+# Rust best practices
 
-Start with [type discipline](../principles/type-system-discipline.md). Respect crate edition and minimum version. [Examples](./references/patterns.md) use Rust 2024.
+Start with [type-system-discipline](../principles/type-system-discipline.md). Follow the crate's edition and MSRV; [examples](./references/patterns.md) target Rust 2024.
 
-## Model and borrow
-
-- Use enums with payloads for variants, independent fields for valid combinations. Match explicitly except deliberate defaults and foreign non-exhaustive enums.
-- Name swappable fields or use newtypes. Validate private fields through parsers or `TryFrom`, including deserialization.
-- Prefer `NonZeroU32` for positive counts, `[T; 2]` for pairs, start plus `Duration` with checked addition for ranges.
-- Borrow `&str`, slices, `&T` and `&Path`. Pass small `Copy` values directly. Own consumed or stored data (`PathBuf`). Shorten borrows before cloning.
-- Keep `&[T]` when empty works. Use `.first()` for optional access. Require a head and tail for nonempty input. Use `.get()` for uncertain indices.
-
-## [Parse at entry](../principles/boundary-discipline.md)
-
-Convert schema types instead of duplicating them. Keep JSON values outside. Parse via Serde or `FromStr`. Use `#[serde(try_from = "Raw")]` for invariants. Reject config typos but allow compatible wire extensions.
-
-Prefer `From` or `TryFrom`. Define rounding, rejection or clamping before lossy casts. Check float bounds and finiteness. Use checked arithmetic unless saturation is intended.
-
-Propagate concrete errors with `?`. Distinguish variants and preserve sources. Reserve `anyhow` and `eyre` for apps or tests, `expect` for proven invariants and `unwrap` for tests.
-
-## Verify
-
-Isolate essential FFI or measured `unsafe` optimizations behind safe wrappers. State each invariant in `// SAFETY:`. Prefer `let ... else`, inline format arguments and iterators. Scope and justify Clippy exceptions. Configure secret-free tracing and CLI output at entry. Remove `dbg!`.
-
-Run tests and Clippy. Use `#[cfg(test)]` for unit tests and `tests/` for integration. Run real parsers and temporary file I/O. Fake only unavailable dependencies. Verify missing arms fail compilation. Test limits and the next value.
+- **Enums, closed sets, and exhaustiveness.** Use `enum` variants with payloads for mutually exclusive states and fixed modes or statuses (parsed via `FromStr` or Serde). Keep independent valid combinations as struct fields and independent yes/no flags as `bool`. Match variants explicitly except deliberate defaults and foreign `#[non_exhaustive]` enums.
+- **Newtypes and constructive modeling.** Use distinct newtypes or named struct fields when callers could swap arguments; keep validated fields private and route construction and deserialization through `TryFrom` or a parser. Use `NonZeroU32` for positive counts, `[T; 2]` for pairs, and `start` plus `Duration` with `checked_add` for ranges. Keep `&[T]` when empty works, use `.first()` for optional access, require head and tail for non-empty input, and use `.get()` for uncertain indices.
+- **Borrowing and paths.** Borrow `&str`, `&[T]`, `&T`, and `&Path` for reads, accept `impl AsRef<Path>` when callers pass varied path types, pass small `Copy` values by value, and take ownership (`PathBuf`) when storing or consuming. Shorten borrows before cloning.
+- **Boundary parsing and schemas.** Parse JSON, config, CLI, and env values into domain types per [boundary-discipline](../principles/boundary-discipline.md), keeping `serde_json::Value` at entry. Convert from owning `.proto`, OpenAPI, SQL, or DTO shapes (`From`/`TryFrom`) instead of duplicating parallel structs. Use `#[serde(try_from = "...")]` for invariants; reject unknown config keys while allowing compatible wire extensions.
+- **Errors and arithmetic.** Prefer `From`/`TryFrom`; decide reject, round, or clamp before lossy `as`, checking float finiteness and bounds. Use `checked_*` unless saturation is intentional. Propagate concrete errors with `?`, distinguish caller-relevant variants, and preserve causes with `#[source]` or `Error::source`. Keep `anyhow`/`eyre` for apps and tests, `expect` for proven invariants, and `unwrap` for tests.
+- **Safety, style, tests, and telemetry.** Avoid `unsafe` outside FFI or measured hot paths; isolate it behind small safe wrappers with `// SAFETY:` comments. Prefer `let ... else`, inline format args (`format!("{x}")`), and iterators. Keep `cargo clippy` clean; scope unavoidable suppressions with `#[expect(clippy::..., reason = "...")]`. Use `#[cfg(test)]` for unit tests and `tests/` for integration with real parsers and temp files; fake only unavailable dependencies. Verify omitted match arms fail compilation and test arithmetic limits plus one beyond. Use existing logging or secret-free `tracing`, configure subscribers and CLI output at entry, and remove `dbg!`.

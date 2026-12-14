@@ -1,15 +1,15 @@
 ---
 name: grill-me
-description: "Use /grill-me to interview the user until you agree on a plan, decision or idea."
+description: "Interview the user relentlessly to sharpen a plan, decision, or idea until you reach shared understanding. Use for /grill-me."
 ---
 
 # Grill me
 
-Map decisions and their prerequisites. Use `GLOSSARY.md` terms where available.
+Interview the user relentlessly until you reach a shared understanding. Map decisions as a dependency tree and work in rounds. Use `GLOSSARY.md` terms if present.
 
-1. Collect every open question whose prerequisites are settled. Defer anything that depends on another answer this round.
-2. Look up facts yourself before asking. Leave decisions to the user.
-3. Ask all ready questions together. Number each, give lettered options and recommend one with a reason:
+1. Collect every open decision whose prerequisites are settled. Defer questions that depend on another open answer this round.
+2. Look up facts yourself from the codebase, files, or tools before asking. Leave decisions to the user.
+3. Ask the whole ready frontier in one round. Number each question, give lettered multiple-choice options, and recommend one with a brief reason:
 
    **Q1. Expiry.** When should the link expire?
 
@@ -18,8 +18,8 @@ Map decisions and their prerequisites. Use `GLOSSARY.md` terms where available.
 
    **Recommended: (a).** A forwarded link cannot be reused.
 
-4. Wait. Treat "yes" as accepting the recommendation. Record settled terms via [domain-modeling](../domain-modeling/SKILL.md). Recompute dependencies and repeat.
+4. Wait for answers. Treat "yes" as accepting your recommendation. Record settled terms per [domain-modeling](../domain-modeling/SKILL.md). Recompute the frontier and repeat.
 
-Check every branch for missing facts or assumptions. Do not act until the user confirms shared understanding.
+Stop only when every branch is settled, every fact is checked, and nothing is silently assumed. Do not act until the user confirms shared understanding.
 
-**Dispatch** (only when the user asks): assign fact lookup to a fresh subagent.
+**Dispatch** (only when the user asks): send a fresh subagent to look up a fact.

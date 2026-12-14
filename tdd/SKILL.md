@@ -1,20 +1,30 @@
 ---
 name: tdd
-description: "Use for explicit TDD, failing test or regression test requests, or bugs with an obvious cheap local test."
+description: "Use only when the user explicitly asks for TDD, a failing test, or a regression test, or when a bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
 ---
 
 # TDD bug fix
 
-1. Identify expected and actual behavior, affected path and smallest observable reproduction.
-2. Choose the closest practical existing test setup. Avoid expensive infrastructure, broad fixture changes, production-only state and brittle mocks.
-3. Before editing production code, write one [behavioral regression test](../principles/test-behavior-not-implementation.md). Name it with `GLOSSARY.md` terms. Make flaky triggers deterministic where possible and document the signal.
-4. Run it. If it passes or fails for another reason, correct the test or reproduction first.
-5. Make the smallest production change that restores the expected behavior and preserves nearby contracts. Rerun the same test and check affected neighbors. Consider related coverage only after proving this case.
+Make broken behavior executable before editing production code when a cheap, focused test path exists.
+
+## Steps
+
+1. Identify expected behavior, actual behavior, affected path, and smallest observable reproduction.
+2. Pick the narrowest existing test setup for that codepath. Do not build new test infrastructure for a small fix.
+3. Write one focused regression test before editing production code, testing behavior per [test-behavior-not-implementation](../principles/test-behavior-not-implementation.md). Use `GLOSSARY.md` terms if present. Make flaky bugs deterministic where possible and document the locked signal.
+4. Run the test before fixing and confirm it fails for the intended reason. If it passes or fails for another reason, fix the test or repro first.
+5. Make the smallest production change that restores expected behavior while preserving nearby contracts.
+6. Rerun the regression test and nearby checks. Consider sibling coverage only after proving the core fix.
 
 ## When a test is impractical
 
-Use the closest executable check instead: a targeted script, reproduction command, browser run, snapshot, log assertion or integration probe. Skip tests that mostly exercise mocks, timing, global state or internal details. Do not build new infrastructure for a small fix.
+Use the closest executable regression check instead: a targeted script, reproduction command, browser run, snapshot comparison, log assertion, or focused integration probe. Prefer no new test over a bad test that mostly exercises mocks, internal implementation details, timing, unrelated global state, broad fixture churn, or would be deleted right after proving the fix.
 
-Verify mock returns, errors and writes against real responses, documentation, types or contract tests. Never change expectations to fit broken behavior. Weaken assertions only for a justified contract change.
+## Guardrails
 
-Report the check by name, its original failure, the passing rerun and nearby results. If you couldn't demonstrate failure first, explain why and what you ran instead.
+- Avoid mock drift. Verify mock returns, throws, and writes against real responses, dependency docs or types, or contract tests.
+- Never change test expectations to fit broken code. Weaken existing assertions only for a genuine, justified contract change.
+
+## Report
+
+Name the failing-before test or check and its failure, the passing-after rerun, and nearby checks. If failing-before evidence could not be demonstrated, explain why and name the regression check used instead.
