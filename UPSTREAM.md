@@ -9,9 +9,9 @@ Most skills here are a port of [pstack](https://github.com/cursor/plugins/tree/m
 | Upstream repo | `https://github.com/cursor/plugins`, path `pstack/` |
 | Last synced commit | `eae858f` (2026-12-04) |
 | Git branch holding upstream as published | `upstream` |
-| Git branch holding this folder | `dev` (work lands here; `main` changes only through a PR from `dev`) |
+| Git branch holding this folder | `main` (changes only through a PR from a task branch) |
 
-The `upstream` branch stores `pstack/skills/*` and `pstack/LICENSE` at the repo root, so its paths match `dev` and `main`. Never edit `upstream` by hand. It only receives new pstack snapshots.
+The `upstream` branch stores `pstack/skills/*` and `pstack/LICENSE` at the repo root, so its paths match `main`. Never edit `upstream` by hand. It only receives new pstack snapshots.
 
 ## Rules every local edit follows
 
@@ -40,7 +40,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | `pstack/agents/poteto-agent.md` | Not ported | Cursor agent for `poteto-mode`. |
 | (none) | `<skill>/agents/openai.yaml` | Codex skill metadata, added locally. |
 | (none) | `HARNESSES.md`, `UPSTREAM.md` | Harness map and this file. |
-| `LICENSE` ([Lauren Tan](https://github.com/poteto)) | `LICENSE` ([Kyros Abas](https://github.com/KyrosHendrix)), with [Lauren](https://github.com/poteto)'s notice in `THIRD_PARTY_NOTICES.md` | The root license covers this repo's own work. If a merge changes `LICENSE`, keep `dev`'s version and copy any change to Lauren's notice into `THIRD_PARTY_NOTICES.md`. |
+| `LICENSE` ([Lauren Tan](https://github.com/poteto)) | `LICENSE` ([Kyros Abas](https://github.com/KyrosHendrix)), with [Lauren](https://github.com/poteto)'s notice in `THIRD_PARTY_NOTICES.md` | The root license covers this repo's own work. If a merge changes `LICENSE`, keep `main`'s version and copy any change to Lauren's notice into `THIRD_PARTY_NOTICES.md`. |
 | (none) | `let-him-cook/` | Local skill, not tracked from pstack. The working style for every task, adapted from `poteto-mode`: its Non-negotiables become the task order and Triggers, plus Principles, Autonomy, the reply style, and playbooks as recipes. Drops its subagent defaults, Cursor model slugs, and the playbooks built on delegation or PR automation (Babysit, Shipping, Autopilot, Eval, Worktree cleanup, Visual parity, forensics). Hillclimb folds into Perf issue. |
 | (none) | `sdd/` | Local skill, not tracked from pstack. Writes or revises one spec with testable requirements, then stops. |
 | (none) | `python-best-practices/`, `rust-best-practices/` | Local skills, not tracked from pstack. They follow the rules of `typescript-best-practices`, with their own examples. |
@@ -85,6 +85,7 @@ git -C $W/up rm -rq . && cp -r $W/plugins/pstack/skills/. $W/plugins/pstack/LICE
 git -C $W/up add -fA . && git -C $W/up commit -m "chore(upstream): import pstack <sha>"
 git worktree remove $W/up
 git diff upstream~1 upstream --stat   # what upstream changed since the last sync
+git switch -c chore/sync-pstack main
 git merge upstream
 ```
 
@@ -94,7 +95,7 @@ When resolving conflicts:
 - A modify/delete conflict on a dropped skill means upstream edited it. Read the change, then `git rm` it again unless you want it back.
 - A new upstream skill arrives as a new folder. Apply the rules above before keeping it, and add it to the tables here.
 
-Finish by updating "Last synced commit" in this file, committing, and pushing both branches with `git push origin dev upstream`.
+Finish by updating "Last synced commit" in this file, committing, pushing both branches with `git push origin chore/sync-pstack upstream`, and opening a PR into `main`.
 
 ## Matt Pocock's skills
 
@@ -103,7 +104,7 @@ Four skills come from [mattpocock/skills](https://github.com/mattpocock/skills) 
 | Field | Value |
 | --- | --- |
 | Upstream repo | `https://github.com/mattpocock/skills` |
-| Base commit | `8497ce4` (2026-12-12) |
+| Base commit | `349eb10` (2026-12-18) |
 
 | Ours | His source | What we changed |
 | --- | --- | --- |
@@ -116,8 +117,8 @@ To check for an update:
 
 ```bash
 W=/tmp/matt-sync && rm -rf $W && git clone -q https://github.com/mattpocock/skills $W
-git -C $W log --oneline 8497ce4..HEAD -- skills/engineering/pr skills/productivity/grill-me skills/productivity/grilling skills/engineering/domain-modeling skills/productivity/wait-what
-git -C $W diff 8497ce4..HEAD -- <his source path>
+git -C $W log --oneline 349eb10..HEAD -- skills/engineering/pr skills/productivity/grill-me skills/productivity/grilling skills/engineering/domain-modeling skills/productivity/wait-what
+git -C $W diff 349eb10..HEAD -- <his source path>
 ```
 
 Port each change into our skill and keep what the table says we changed. Apply the three rules above to new text. Then set "Base commit" to his latest commit. A new skill of his that we take gets a row here.
