@@ -5,7 +5,7 @@ description: "Python best practices. Apply when reading or editing any .py or .p
 
 # Python best practices
 
-Start with [type-system-discipline](../principles/type-system-discipline.md). Follow the repo's minimum Python version and type checker; [examples](./references/patterns.md) target Python 3.13. Use supported `typing_extensions` backports when available at runtime.
+For background only when needed, see [type-system-discipline](../principles/type-system-discipline.md). Follow the repo's minimum Python version and type checker; [examples](./references/patterns.md) target Python 3.13. Use supported `typing_extensions` backports when available at runtime.
 
 - **Discriminated unions and closed sets.** Model mutually exclusive states as separate classes matched by class (3.10+), adding a `Literal` tag when wire formats or mappings need one. End closed matches with `case _: assert_never(x)` (3.11+). Use `Literal` or `StrEnum` (3.11+) for closed sets and `str` for open text.
 - **Branded types and constructive modeling.** Use `NewType` from a validating parser for easily confused IDs, or a validating class when runtime enforcement is required. Model pairs as `tuple[T, T]` and non-empty tuples as `tuple[T, *tuple[T, ...]]` (3.11+), checking lengths at entry. Keep `Sequence[T]` when empty works, check before indexing (`items[0]` may pass static checks on empty sequences), and return `T | None` for normal absence.

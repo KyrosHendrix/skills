@@ -2,11 +2,12 @@
 
 **A curated set of agent skills for Claude Code, Codex, and Cursor, where one agent does the work in one context.** Most of the skills are adapted from [Lauren Tan](https://github.com/poteto)'s [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills), and [the rest come from other places](#where-it-came-from).
 
-You describe the task. `let-him-cook` sets how the agent works: it restates the goal, picks the recipe, runs the right skills in order, and tries to break the result before calling it done.
+`let-him-cook` handles simple tasks directly. For larger tasks, it reads the matching recipe and loads other skills only when needed.
 
 ```mermaid
 flowchart LR
     T[Your task] --> R{let-him-cook}
+    R -->|simple task| D[Answer or act directly]
     R -->|question| I[Investigation]
     R -->|defect| B[Bug fix]
     R -->|new behavior| F[Feature]
@@ -42,7 +43,7 @@ Want just one skill? Copy its folder, plus `HARNESSES.md` and `principles/`, whi
 /let-him-cook the checkout button double-charges on slow networks
 ```
 
-The agent restates the goal, names one recipe (here, Bug fix) and why, and opens a todo list of its steps. It reproduces the bug before touching code, fixes the root cause, and reruns the repro. A step it skips stays in the list as `skip: <reason>`. It never commits, pushes, or opens a PR unless you ask.
+The agent reads the Bug fix recipe, reproduces the bug before touching code, fixes the root cause, and reruns the repro. It never commits, pushes, or opens a PR unless you ask.
 
 You don't need to remember the other skills. Call one by its slash command, like `/grill-me` or `/sdd`, or let the agent load it when a task matches its description.
 
@@ -52,7 +53,7 @@ You don't need to remember the other skills. Call one by its slash command, like
 
 | Skill | What it does |
 | --- | --- |
-| [let-him-cook](let-him-cook/SKILL.md) | The working style for every task: the order to work in, triggers, principles, when to act without asking, and how to reply. Picks the recipe that fits, then runs the skills below in order. |
+| [let-him-cook](let-him-cook/SKILL.md) | Sets the defaults for every task and selects a [recipe](let-him-cook/recipes/) when needed. |
 
 ### Understand it
 
@@ -125,7 +126,7 @@ A skill with more than one source appears in each of its rows.
 
 | Source | Skills | What changed |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [no-prose](no-prose/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) is adapted from `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` follows the shape of `poteto-mode` (task order, triggers, principles, autonomy, reply style, and recipes) and runs inline. The [principles](principles/) come from pstack too. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [no-prose](no-prose/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) is adapted from `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` adapts the playbooks into inline recipes loaded on demand. The [principles](principles/) come from pstack too. |
 | [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) as [pr](pr/SKILL.md), [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) as [grill-me](grill-me/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) as [domain-modeling](domain-modeling/SKILL.md), and [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) as [wait-what](wait-what/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, uses `(a)`/`(b)` multiple-choice options with a recommendation, finds facts inline, and uses the project glossary. `domain-modeling` drops the directory trees and shortens the guidance, and `wait-what` is as published (minus extra frontmatter). |
 | [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
 | [Dex Horthy](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)'s `show-me` (Humanlayer) | [pr](pr/SKILL.md) | Credited as a source of `pr`. |

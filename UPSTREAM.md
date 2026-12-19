@@ -32,7 +32,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | `ketchup`, `ketchup-video` | Dropped | Not wanted. An upstream edit to either shows up as a modify/delete conflict. `git rm` it again. |
 | `make-bot-ui` | Dropped | Not wanted. |
 | `poteto-help` | Dropped | Help for pstack's Cursor setup. |
-| `poteto-mode` | Dropped | [Lauren](https://github.com/poteto)'s personal working style, built on delegating to subagents. `let-him-cook` replaces it: same sections, run inline, linking only skills ported here. |
+| `poteto-mode` | Dropped | [Lauren](https://github.com/poteto)'s personal working style, built on delegating to subagents. `let-him-cook` replaces it: inline recipes linked from a short entry point. |
 | `setup-pstack` | Dropped | Writes Cursor's per-role model rule. `HARNESSES.md` replaces it. |
 | `reframe` | Dropped | Not wanted. An upstream edit to it shows up as a modify/delete conflict. `git rm` it again. |
 | `architect`, `arena`, `benchmark-checklist`, `blast-radius`, `correct`, `create-formal-verification-skill`, `create-verification-skill`, `figure-it-out`, `maintain-formal-verification-skill`, `maintain-verification-skill`, `recall`, `reflect`, `show-me-your-work`, `statechart`, `swarm`, `teach`, `technical-writing` | Dropped | Not wanted. An upstream edit to one shows up as a modify/delete conflict. `git rm` it again. |
@@ -41,7 +41,7 @@ Rewrite any upstream change that breaks one of these. Don't copy it in as is.
 | (none) | `<skill>/agents/openai.yaml` | Codex skill metadata, added locally. |
 | (none) | `HARNESSES.md`, `UPSTREAM.md` | Harness map and this file. |
 | `LICENSE` ([Lauren Tan](https://github.com/poteto)) | `LICENSE` ([Kyros Abas](https://github.com/KyrosHendrix)), with [Lauren](https://github.com/poteto)'s notice in `THIRD_PARTY_NOTICES.md` | The root license covers this repo's own work. If a merge changes `LICENSE`, keep `main`'s version and copy any change to Lauren's notice into `THIRD_PARTY_NOTICES.md`. |
-| (none) | `let-him-cook/` | Local skill, not tracked from pstack. The working style for every task, adapted from `poteto-mode`: its Non-negotiables become the task order and Triggers, plus Principles, Autonomy, the reply style, and playbooks as recipes. Drops its subagent defaults, Cursor model slugs, and the playbooks built on delegation or PR automation (Babysit, Shipping, Autopilot, Eval, Worktree cleanup, Visual parity, forensics). Hillclimb folds into Perf issue. |
+| (none) | `let-him-cook/` | Local skill, not tracked from pstack. The working style for every task, adapted from `poteto-mode`: keep defaults and skill triggers in `SKILL.md` and load individual playbooks from `recipes/` only when needed. Drops its subagent defaults, Cursor model slugs, and the playbooks built on delegation or PR automation (Babysit, Shipping, Autopilot, Eval, Worktree cleanup, Visual parity, forensics). Hillclimb folds into Perf issue. |
 | (none) | `sdd/` | Local skill, not tracked from pstack. Writes or revises one spec with testable requirements, then stops. |
 | (none) | `python-best-practices/`, `rust-best-practices/` | Local skills, not tracked from pstack. They follow the rules of `typescript-best-practices`, with their own examples. |
 | (none) | `grill-me/` | Local skill, not tracked from pstack. Matt Pocock's `grill-me` with his `grilling` body merged in, `(a)`/`(b)` multiple-choice format, and fact-finding run inline. |
@@ -55,11 +55,11 @@ Folders that don't come from pstack: `pr` (combined from [Matt Pocock](https://g
 
 One line per skill changed beyond the rules above, newest first.
 
-- `explain-the-number`: restored from the dropped principles, linked from `let-him-cook`'s Triggers and Principles and `no-prose` Step 3. Replaces the `benchmark-checklist` link with an inline line.
+- `explain-the-number`: restored from the dropped principles, linked from the performance recipe and `no-prose` Step 3. Replaces the `benchmark-checklist` link with an inline line.
 - `how`: combines the read-only brief and explanation, reads `GLOSSARY.md` first when present and uses its terms.
-- `typescript-best-practices`: replaces the rule table with named bullets linked to the existing examples.
+- `typescript-best-practices`: replaces the rule table with named bullets linked to the existing examples. Treats `type-system-discipline` as optional background.
 - `interrogate`: condenses the attack brief and evidence rules, uses `GLOSSARY.md` terms and inlines worktree dispatch and verification without `arena`.
-- `no-comments`: condenses the intro and six steps, drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch.
+- `no-comments`: condenses the intro and six steps, drops the link to `redesign-from-first-principles` and replaces `/architect` with an inline shape sketch. Preserves Rust `// SAFETY:` explanations of soundness, even in long justifications or constraint comments.
 - `no-prose`: tightens the four steps, runs Steps 1, 2, and 4 inline and puts the blinded ablation (Step 3) behind **Dispatch**. Inlines the `encode-lessons-in-structure` principle, drops the `poteto-mode` eval playbook link, and grades with a separate judge subagent instead of a model from another vendor.
 - `sharpen`: tightens the four expert questions and uses `GLOSSARY.md` terms when present.
 - `tdd`: tightens the test steps and guardrails and names the regression test with `GLOSSARY.md` terms when the file exists. Adds Matt Pocock's mock drift guardrail from `5bcbaba`.

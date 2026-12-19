@@ -5,7 +5,7 @@ description: "TypeScript best practices. Apply when reading or editing any .ts o
 
 # TypeScript best practices
 
-Start with [type-system-discipline](../principles/type-system-discipline.md).
+For background only when needed, see [type-system-discipline](../principles/type-system-discipline.md).
 
 - **Discriminated unions.** Model mutually exclusive states with a `kind` literal discriminant instead of optional-field bags. Enforce exhaustiveness in default arms with `const _exhaustive: never = x;`.
 - **Constructive modeling and simplest total type.** Keep `T[]` while operations stay total; strengthen to `[T, ...T[]]` for non-empty, `[T, T][]` for pairs, and `start` plus `duration` for ranges only where loose types force `!`, casts, or impossible throws.
