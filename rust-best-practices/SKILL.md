@@ -5,7 +5,7 @@ description: "Rust best practices. Apply when reading or editing any .rs file."
 
 # Rust best practices
 
-Start with [type-system-discipline](../principles/type-system-discipline.md). Follow the crate's edition and MSRV; [examples](./references/patterns.md) target Rust 2024.
+For background only when needed, see [type-system-discipline](../principles/type-system-discipline.md). Follow the crate's edition and MSRV; [examples](./references/patterns.md) target Rust 2024.
 
 - **Enums, closed sets, and exhaustiveness.** Use `enum` variants with payloads for mutually exclusive states and fixed modes or statuses (parsed via `FromStr` or Serde). Keep independent valid combinations as struct fields and independent yes/no flags as `bool`. Match variants explicitly except deliberate defaults and foreign `#[non_exhaustive]` enums.
 - **Newtypes and constructive modeling.** Use distinct newtypes or named struct fields when callers could swap arguments; keep validated fields private and route construction and deserialization through `TryFrom` or a parser. Use `NonZeroU32` for positive counts, `[T; 2]` for pairs, and `start` plus `Duration` with `checked_add` for ranges. Keep `&[T]` when empty works, use `.first()` for optional access, require head and tail for non-empty input, and use `.get()` for uncertain indices.
