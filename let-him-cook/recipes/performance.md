@@ -1,4 +1,4 @@
-# Perf issue
+# Performance
 
 1. Use [explain-the-number](../../principles/explain-the-number.md) to rule out confounders when measuring a repeatable, error-free baseline.
 2. Profile to ground hypotheses; never claim limits without measuring.

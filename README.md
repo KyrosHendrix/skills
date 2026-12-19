@@ -2,7 +2,7 @@
 
 **A curated set of agent skills for Claude Code, Codex, and Cursor, where one agent does the work in one context.** Most of the skills are adapted from [Lauren Tan](https://github.com/poteto)'s [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills), and [the rest come from other places](#where-it-came-from).
 
-`let-him-cook` handles simple tasks directly. For larger tasks, it reads the matching recipe and loads other skills only when needed.
+`let-him-cook` handles simple tasks directly. For reviews, behavior changes, and multi-step work, it reads the matching recipe. It loads other skills only when needed.
 
 ```mermaid
 flowchart LR
@@ -10,9 +10,9 @@ flowchart LR
     R -->|simple task| D[Answer or act directly]
     R -->|question| I[Investigation]
     R -->|defect| B[Bug fix]
-    R -->|new behavior| F[Feature]
+    R -->|behavior change| F[Feature]
     R -->|reshape| X[Refactoring]
-    R -->|slow| P[Perf issue]
+    R -->|slow| P[Performance]
     R -->|verdict| V[Review]
     B --> B1[reproduce] --> B2[trace + why] --> B3[failing test] --> B4[root-cause fix] --> B5[rerun repro]
 ```

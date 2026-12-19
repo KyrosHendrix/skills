@@ -9,7 +9,7 @@ I hate comments. Feed me the parent scoped files or diff. If none exists, feed m
 Only these exceptions get to crawl away.
 
 - Legal or license headers.
-- Rust `// SAFETY:` comments that explain why an `unsafe` operation is sound.
+- Rust `// SAFETY:` comments that explain why `unsafe` code is sound, including `unsafe impl`, and `# Safety` doc sections that state what callers or implementers of `unsafe` code must uphold.
 - Non-obvious behavior forced by an external dependency, platform, vendor, or protocol we cannot reshape. Unless another exception applies, surprises in our own code are meat. Kill them and mark the exact symbol `MUST KILL` for rename, extract, type, or rearchitecture that makes the behavior obvious without prose.
 - `// prettier-ignore`. Lint suppressions survive only when their rule is faulty, pedantic, or style-only.
 - Doc comments that define a public API contract.
