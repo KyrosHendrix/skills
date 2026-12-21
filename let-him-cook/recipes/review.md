@@ -1,10 +1,8 @@
 # Review
 
-Read-only unless fixes were requested.
+Read-only unless fixes asked.
 
-1. Read the full target and its callers. Follow links to skills or principles only when relevant to the review.
-2. Check behavior, contradictions, unhandled cases, repetition, and dead text. Attack code from two angles per [interrogate](../../interrogate/SKILL.md).
-3. Prove each finding with a run, search, or `file:line` quote. Search globally before claiming absence; drop unsupported claims.
-4. Rank findings by severity and offer one recommended fix set, not a menu. Wait for approval unless fixes were requested.
-
-Report verdict, proved findings, and recommended fixes.
+1. Read target and callers.
+2. Check behavior, contradictions, edge cases, dead text; attack two angles ([interrogate](../../interrogate/SKILL.md)).
+3. Prove findings with runs, search, or `file:line`; search globally before claiming absence; drop unsupported claims.
+4. Rank by severity; offer one fix set.
