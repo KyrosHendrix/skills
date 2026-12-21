@@ -55,20 +55,10 @@ You don't need to remember the other skills. Call one by its slash command, like
 | --- | --- |
 | [let-him-cook](let-him-cook/SKILL.md) | Sets the defaults for every task and selects a [recipe](let-him-cook/recipes/) when needed. |
 
-### Understand it
-
-| Skill | What it does |
-| --- | --- |
-| [how](how/SKILL.md) | Explains how code works, and where new code should live. |
-| [why](why/SKILL.md) | Finds the reasons behind code, decisions, and regressions in commits and PR discussions, and looks further when those run thin. |
-| [wait-what](wait-what/SKILL.md) | Re-explains a message that didn't land, with context and simpler English. |
-| [in-your-own-words](in-your-own-words/SKILL.md) | Restates your goal to check the agent actually gets it. |
-
 ### Design it
 
 | Skill | What it does |
 | --- | --- |
-| [sharpen](sharpen/SKILL.md) | Makes a task deeper, not bigger, and rewrites the prompt. |
 | [sdd](sdd/SKILL.md) | Writes or revises one spec with testable requirements before any code, then stops. |
 | [grill-me](grill-me/SKILL.md) | Interviews you in rounds with multiple-choice options and recommendations until every decision is settled. |
 | [domain-modeling](domain-modeling/SKILL.md) | Keeps the project's terms in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. |
@@ -86,7 +76,6 @@ You don't need to remember the other skills. Call one by its slash command, like
 | --- | --- |
 | [pr](pr/SKILL.md) | Writes the PR title and body. |
 | [no-comments](no-comments/SKILL.md) | Cuts comments that don't earn their place. |
-| [no-prose](no-prose/SKILL.md) | Cuts agent instructions that the code already says, and turns the enforceable ones into checks. |
 | [unslop](unslop/SKILL.md) | Cuts AI tells from any writing. |
 | [typescript-best-practices](typescript-best-practices/SKILL.md) | Type rules for `.ts` and `.tsx`: discriminated unions, branded types, no `as` casts, validation at the boundary. |
 | [python-best-practices](python-best-practices/SKILL.md) | The same rules for `.py` and `.pyi`, written for Python 3.13. |
@@ -126,8 +115,8 @@ A skill with more than one source appears in each of its rows.
 
 | Source | Skills | What changed |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [how](how/SKILL.md), [in-your-own-words](in-your-own-words/SKILL.md), [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [no-prose](no-prose/SKILL.md), [sharpen](sharpen/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [why](why/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) is adapted from `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` adapts the playbooks into inline recipes loaded on demand. The [principles](principles/) come from pstack too. |
-| [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) as [pr](pr/SKILL.md), [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) as [grill-me](grill-me/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) as [domain-modeling](domain-modeling/SKILL.md), and [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) as [wait-what](wait-what/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, uses `(a)`/`(b)` multiple-choice options with a recommendation, finds facts inline, and uses the project glossary. `domain-modeling` drops the directory trees and shortens the guidance, and `wait-what` is as published (minus extra frontmatter). |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) is adapted from `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` adapts the playbooks into inline recipes loaded on demand. The [principles](principles/) come from pstack too. |
+| [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](pr/SKILL.md), [grill-me](grill-me/SKILL.md), and [domain-modeling](domain-modeling/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, uses `(a)`/`(b)` multiple-choice options with a recommendation, finds facts inline, and uses the project glossary. `domain-modeling` drops the directory trees and shortens the guidance. |
 | [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
 | [Dex Horthy](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)'s `show-me` (Humanlayer) | [pr](pr/SKILL.md) | Credited as a source of `pr`. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) | [sdd](sdd/SKILL.md) | Uses their spec formats (EARS requirements, Given/When/Then scenarios). No text is copied. |

@@ -1,9 +1,7 @@
 # Feature
 
-For specs with `STATUS` and a `Verification` table, set `STATUS: IN-PROGRESS` first, run each `Check` with recorded results and evidence, and set `STATUS: DONE` only when every row has a current `PASS`. In agent docs, keep only decision-changing prose and link existing skills.
+Specs: set `IN-PROGRESS`, record `Check` evidence, set `DONE` only when all rows have current `PASS`.
 
-1. Trace affected code and settle the organizing structure before writing logic.
-2. Build and verify small units; when changing a shared helper, update and verify every consumer.
-3. Verify finished behavior end to end where users run it, not only in unit tests.
-
-Report what you built, key choices and rationale, and open decisions.
+1. Trace affected code; settle structure first.
+2. Build small units; update every consumer of changed helpers.
+3. Verify end to end where users run it.

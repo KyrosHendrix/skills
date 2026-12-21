@@ -6,7 +6,7 @@ This repo includes work from the projects below, each under the MIT License. Eac
 
 Source: https://github.com/cursor/plugins/tree/main/pstack
 
-Covers: `how`, `in-your-own-words`, `interrogate`, `no-comments`, `principles`, `sharpen`, `tdd`, `typescript-best-practices`, `unslop`, `why`. `let-him-cook` is adapted from pstack's `poteto-mode`.
+Covers: `interrogate`, `no-comments`, `principles`, `tdd`, `typescript-best-practices`, `unslop`. `let-him-cook` is adapted from pstack's `poteto-mode`.
 
 ```
 MIT License
@@ -36,7 +36,7 @@ SOFTWARE.
 
 Source: https://github.com/mattpocock/skills
 
-Covers: `wait-what`, and parts of `pr`, `grill-me`, and `domain-modeling`.
+Covers: parts of `pr`, `grill-me`, and `domain-modeling`.
 
 ```
 MIT License
