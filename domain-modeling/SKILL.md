@@ -11,6 +11,7 @@ Use root `GLOSSARY.md` and `docs/adr/` unless `GLOSSARY-MAP.md` routes to a boun
 
 - Flag glossary conflicts immediately; quote both meanings and ask which applies.
 - Replace overloaded terms with canonical names and stress-test relationships with edge cases.
+- Qualify generic nouns (action, event, status, type) with their owning concept when they would mean two things in one context (**Message Action**, not **Action**); leave them bare across contexts.
 - Check claims against code; surface mismatches before defining.
 
 Update `GLOSSARY.md` inline using [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md). Exclude implementation notes, specs, and decisions.
