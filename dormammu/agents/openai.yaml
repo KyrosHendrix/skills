@@ -1,0 +1,4 @@
+interface:
+  display_name: "dormammu"
+policy:
+  allow_implicit_invocation: true
