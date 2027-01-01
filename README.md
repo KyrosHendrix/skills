@@ -1,8 +1,8 @@
 # let him cook
 
-**A curated set of agent skills for Claude Code, Codex, and Cursor, where one agent does the work in one context.** Most of the skills are adapted from [Lauren Tan](https://github.com/poteto)'s [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills), and [the rest come from other places](#where-it-came-from).
+**A curated set of agent skills for Claude Code, Codex, and Cursor, where one agent does the work in one context.** Most skills are adapted from [Lauren Tan](https://github.com/poteto)'s [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills), plus [other sources](#where-it-came-from).
 
-`let-him-cook` handles simple tasks directly. For reviews, behavior changes, and multi-step work, it reads the matching recipe. It loads other skills only when needed.
+`let-him-cook` handles simple tasks directly, reads the matching recipe for reviews, changes, and shipping, and loads other skills only when needed.
 
 ```mermaid
 flowchart LR
@@ -14,20 +14,19 @@ flowchart LR
     R -->|reshape| X[Refactoring]
     R -->|slow| P[Performance]
     R -->|verdict| V[Review]
+    R -->|commit / push / PR| S[Verify and ship]
     B --> B1[reproduce] --> B2[trace + why] --> B3[failing test] --> B4[root-cause fix] --> B5[rerun repro]
 ```
 
 ## The house rules
 
-I don't have unlimited tokens. A skill that hands work to subagents pays for the same context again each time one of them loads it, so the cost multiplies fast on a single plan. These rules hold for every skill here, whatever its source.
-
 1. **One agent does the cooking.** Every skill runs inline. Subagents show up only when you ask for them, so a task never quietly multiplies its token bill.
-2. **Proof beats opinion.** A fix starts from a repro, a feature ends on the real surface, and a review finding counts only when a run, a grep, or a quoted line proves it.
+2. **Proof beats opinion.** A fix starts from a repro, a feature ends on the real surface, a commit passes final-tree checks, and a review finding counts only when a run, a grep, or a quoted line proves it.
 3. **No vendor lock.** No model slugs, no setup step. [HARNESSES.md](HARNESSES.md) maps every tool, model role, and path to Claude Code, Codex, and Cursor.
 
-## Install
+## Install & quick start
 
-Clone into your harness's user skill folder. Use an empty folder, or back up the one you have.
+Clone into your harness's user skill folder (use an empty folder or back up yours):
 
 | Harness | Command |
 | --- | --- |
@@ -35,95 +34,44 @@ Clone into your harness's user skill folder. Use an empty folder, or back up the
 | Codex | `git clone https://github.com/KyrosHendrix/skills ~/.agents/skills` |
 | Cursor | `git clone https://github.com/KyrosHendrix/skills ~/.cursor/skills` |
 
-Want just one skill? Copy its folder, plus `HARNESSES.md` and `principles/`, which most skills link to.
+Want just one skill? Copy its folder, plus `HARNESSES.md`, `principles/`, and any linked sibling skills recursively. Update with `git -C ~/.claude/skills pull`. For multiple harnesses, clone once and symlink (`ln -s ~/.agents/skills ~/.claude/skills`, or `New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills" -Target "$HOME\.agents\skills"` on Windows with Developer Mode or an elevated shell).
 
-## Quick start
-
-```
-/let-him-cook the checkout button double-charges on slow networks
-```
-
-The agent reads the Bug fix recipe, reproduces the bug before touching code, fixes the root cause, and reruns the repro. It never commits, pushes, or opens a PR unless you ask.
-
-You don't need to remember the other skills. Call one by its slash command, like `/grill-me` or `/sdd`, or let the agent load it when a task matches its description.
+Example: `/let-him-cook the checkout button double-charges on slow networks` — reproduces first, fixes root cause, reruns repro, and never commits/pushes/opens a PR unless asked. Call any skill directly (e.g. `/grill-me`, `/sdd`, `/dormammu`) or let the agent load it by description.
 
 ## The menu
 
-### Start here
+| Group | Skill | What it does |
+| --- | --- | --- |
+| **Start** | [let-him-cook](let-him-cook/SKILL.md) | Sets task defaults and loads [recipes](let-him-cook/recipes/) when needed. |
+| **Design** | [sdd](sdd/SKILL.md) | Writes or revises one spec with testable requirements, then stops. |
+| **Design** | [grill-me](grill-me/SKILL.md) | Interviews you in rounds with multiple-choice options and recommendations. |
+| **Design** | [domain-modeling](domain-modeling/SKILL.md) | Keeps project terms in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. |
+| **Prove** | [tdd](tdd/SKILL.md) | Writes the failing test first when cheap and obvious; skips when not. |
+| **Prove** | [interrogate](interrogate/SKILL.md) | Attacks a change, keeping only findings a run proves. |
+| **Prove** | [dormammu](dormammu/SKILL.md) | Runs a bounded review-and-fix convergence loop before committing, pushing, or opening a PR. |
+| **Ship** | [pr](pr/SKILL.md) | Writes the PR title and body. |
+| **Ship** | [no-comments](no-comments/SKILL.md) | Cuts comments that don't earn their place. |
+| **Ship** | [unslop](unslop/SKILL.md) | Cuts AI tells from any writing. |
+| **Ship** | [typescript-best-practices](typescript-best-practices/SKILL.md) | TS/TSX rules: discriminated unions, branded types, no `as`, boundary validation. |
+| **Ship** | [python-best-practices](python-best-practices/SKILL.md) | Same type and boundary rules for Python 3.13 (`.py`/`.pyi`). |
+| **Ship** | [rust-best-practices](rust-best-practices/SKILL.md) | Same type and boundary rules for Rust 2024 (`.rs`). |
 
-| Skill | What it does |
-| --- | --- |
-| [let-him-cook](let-him-cook/SKILL.md) | Sets the defaults for every task and selects a [recipe](let-him-cook/recipes/) when needed. |
+The [principles](principles/) folder holds short rules (e.g., [fix-root-causes](principles/fix-root-causes.md), [prove-it-works](principles/prove-it-works.md)) linked only at steps that need them.
 
-### Design it
+## Notes & tips
 
-| Skill | What it does |
-| --- | --- |
-| [sdd](sdd/SKILL.md) | Writes or revises one spec with testable requirements before any code, then stops. |
-| [grill-me](grill-me/SKILL.md) | Interviews you in rounds with multiple-choice options and recommendations until every decision is settled. |
-| [domain-modeling](domain-modeling/SKILL.md) | Keeps the project's terms in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. |
-
-### Prove it
-
-| Skill | What it does |
-| --- | --- |
-| [tdd](tdd/SKILL.md) | Writes the failing test first when the target is cheap and obvious, and skips it when it isn't. |
-| [interrogate](interrogate/SKILL.md) | Attacks a change, keeping only the findings a run proves. |
-
-### Ship it clean
-
-| Skill | What it does |
-| --- | --- |
-| [pr](pr/SKILL.md) | Writes the PR title and body. |
-| [no-comments](no-comments/SKILL.md) | Cuts comments that don't earn their place. |
-| [unslop](unslop/SKILL.md) | Cuts AI tells from any writing. |
-| [typescript-best-practices](typescript-best-practices/SKILL.md) | Type rules for `.ts` and `.tsx`: discriminated unions, branded types, no `as` casts, validation at the boundary. |
-| [python-best-practices](python-best-practices/SKILL.md) | The same rules for `.py` and `.pyi`, written for Python 3.13. |
-| [rust-best-practices](rust-best-practices/SKILL.md) | The same rules for `.rs`, written for the Rust 2024 edition. |
-
-The [principles](principles/) folder holds short rules, such as [fix-root-causes](principles/fix-root-causes.md) and [prove-it-works](principles/prove-it-works.md). Skills link the one they need at the step that needs it, so none loads on its own.
-
-## When not to use it
-
-If you want subagents fanned out by default, or Cursor-specific model routing, use [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) as published. This repo drops both on purpose.
-
-## Tips
-
-**How do I get subagents?** Say "dispatch", "use subagents", "fan out", or "in parallel". The request covers that task only. Skills that can split work describe how in a **Dispatch** note.
-
-**Does my project's glossary matter?** Yes. When the project has a `GLOSSARY.md`, most skills read it and name things with its terms. `domain-modeling` writes it.
-
-**Can Codex load a skill without the slash command?** Yes. Each skill ships `agents/openai.yaml` with `allow_implicit_invocation: true`.
-
-**Using more than one harness?** Clone once and symlink the other folders to it, so every harness reads the same files:
-
-```bash
-ln -s ~/.agents/skills ~/.claude/skills
-```
-
-```powershell
-New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills" -Target "$HOME\.agents\skills"
-```
-
-On Windows, creating a symlink needs Developer Mode or an elevated shell.
-
-**How do I update?** `git -C ~/.claude/skills pull`, with the path of your clone.
+- **When not to use it:** if you want default subagent fan-out or Cursor-specific model routing, use [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) directly.
+- **Subagents:** say "dispatch", "use subagents", "fan out", or "in parallel" for that task only (see each skill's **Dispatch** note).
+- **Glossary & Codex:** most skills read `GLOSSARY.md` when present; each skill ships `agents/openai.yaml` with `allow_implicit_invocation: true`.
 
 ## Where it came from
 
-A skill with more than one source appears in each of its rows.
-
 | Source | Skills | What changed |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by [Lauren Tan](https://github.com/poteto) | [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md). [let-him-cook](let-him-cook/SKILL.md) is adapted from `poteto-mode`. | Skills run inline, with no harness-specific config and with relative links between skills. `let-him-cook` adapts the playbooks into inline recipes loaded on demand. The [principles](principles/) come from pstack too. |
-| [Matt Pocock](https://github.com/mattpocock)'s [skills](https://github.com/mattpocock/skills/tree/main/skills) | [pr](pr/SKILL.md), [grill-me](grill-me/SKILL.md), and [domain-modeling](domain-modeling/SKILL.md). | `pr` gains title rules. `grill-me` includes the body of `grilling`, uses `(a)`/`(b)` multiple-choice options with a recommendation, finds facts inline, and uses the project glossary. `domain-modeling` drops the directory trees and shortens the guidance. |
-| [Theo Browne](https://github.com/t3dotgg)'s [file-pr](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | [pr](pr/SKILL.md) | Its title rules are part of `pr`. |
-| [Dex Horthy](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)'s `show-me` (Humanlayer) | [pr](pr/SKILL.md) | Credited as a source of `pr`. |
-| [GitHub Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) | [sdd](sdd/SKILL.md) | Uses their spec formats (EARS requirements, Given/When/Then scenarios). No text is copied. |
-| This repo | [let-him-cook](let-him-cook/SKILL.md), [python-best-practices](python-best-practices/SKILL.md), [rust-best-practices](rust-best-practices/SKILL.md), [sdd](sdd/SKILL.md) | `python-best-practices` and `rust-best-practices` follow the rules of `typescript-best-practices`, with their own examples. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) ([Lauren Tan](https://github.com/poteto)) | [interrogate](interrogate/SKILL.md), [no-comments](no-comments/SKILL.md), [tdd](tdd/SKILL.md), [typescript-best-practices](typescript-best-practices/SKILL.md), [unslop](unslop/SKILL.md), [let-him-cook](let-him-cook/SKILL.md) (from `poteto-mode`), [principles](principles/) | Inline by default, no harness-specific config, relative links, on-demand recipes. |
+| [Matt Pocock](https://github.com/mattpocock/skills/tree/main/skills) | [pr](pr/SKILL.md), [grill-me](grill-me/SKILL.md), [domain-modeling](domain-modeling/SKILL.md) | `pr` adds title rules; `grill-me` merges `grilling` inline with `(a)`/`(b)` recommendations; `domain-modeling` condensed. |
+| [Theo Browne](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) & [Dex Horthy](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md) | [pr](pr/SKILL.md) | Title rules (`file-pr`) and `show-me` credit. |
+| [GitHub Spec Kit](https://github.com/github/spec-kit) & [Kiro](https://kiro.dev/docs/specs/) | [sdd](sdd/SKILL.md) | EARS requirements and Given/When/Then format (no text copied). |
+| This repo | [let-him-cook](let-him-cook/SKILL.md), [dormammu](dormammu/SKILL.md), [python-best-practices](python-best-practices/SKILL.md), [rust-best-practices](rust-best-practices/SKILL.md), [sdd](sdd/SKILL.md) | `dormammu` adds a bounded pre-ship review loop; Python/Rust mirror TS rules. |
 
-[UPSTREAM.md](UPSTREAM.md) records the changes to pstack and Matt Pocock's skills, which pstack skills were dropped, and how updates get merged. The `upstream` branch holds pstack's skills as published.
-
-## License
-
-MIT. The root [LICENSE](LICENSE) covers this repo's own work. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds the notices for [Lauren Tan](https://github.com/poteto), [Matt Pocock](https://github.com/mattpocock), and [Theo Browne](https://github.com/t3dotgg).
+[UPSTREAM.md](UPSTREAM.md) tracks upstream syncs and dropped pstack skills (`upstream` branch holds pstack as published). MIT licensed — root [LICENSE](LICENSE) covers this repo; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds third-party notices.
